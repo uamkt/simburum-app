@@ -69,25 +69,33 @@ const ATTRACTION_BY_DAY_STEM: Record<string, string> = {
   계: "고요한 결 — 깊이가 있는 사람"
 };
 
-function splitPillar(s: string): { stem: string; branch: string } {
-  return { stem: s.charAt(0), branch: s.charAt(1) };
-}
+// lunar-javascript는 한자(예: "丁卯")를 반환하므로 한자 → 한글 정규화 후 기존 매핑 사용
+const STEM_HANJA_TO_HANGUL: Record<string, string> = {
+  甲:"갑", 乙:"을", 丙:"병", 丁:"정", 戊:"무",
+  己:"기", 庚:"경", 辛:"신", 壬:"임", 癸:"계"
+};
+const BRANCH_HANJA_TO_HANGUL: Record<string, string> = {
+  子:"자", 丑:"축", 寅:"인", 卯:"묘", 辰:"진", 巳:"사",
+  午:"오", 未:"미", 申:"신", 酉:"유", 戌:"술", 亥:"해"
+};
+const STEM_HANGUL_TO_HANJA: Record<string, string> = Object.fromEntries(
+  Object.entries(STEM_HANJA_TO_HANGUL).map(([h, k]) => [k, h])
+);
+const BRANCH_HANGUL_TO_HANJA: Record<string, string> = Object.fromEntries(
+  Object.entries(BRANCH_HANJA_TO_HANGUL).map(([h, k]) => [k, h])
+);
 
-function toHanja(ko: string): string {
-  const stemMap: Record<string, string> = {
-    갑:"甲",을:"乙",병:"丙",정:"丁",무:"戊",기:"己",경:"庚",신:"辛",임:"壬",계:"癸"
-  };
-  const branchMap: Record<string, string> = {
-    자:"子",축:"丑",인:"寅",묘:"卯",진:"辰",사:"巳",오:"午",미:"未",신:"申",유:"酉",술:"戌",해:"亥"
-  };
-  return (stemMap[ko[0]] || "?") + (branchMap[ko[1]] || "?");
-}
-
-function pillarFrom(ko: string): SajuPillar {
-  const { stem, branch } = splitPillar(ko);
+function pillarFrom(raw: string): SajuPillar {
+  // raw가 한자든 한글이든 모두 수용 (lunar-javascript는 한자 반환)
+  const c0 = raw.charAt(0);
+  const c1 = raw.charAt(1);
+  const stem = STEM_HANJA_TO_HANGUL[c0] || c0;       // 한자면 한글로, 한글이면 그대로
+  const branch = BRANCH_HANJA_TO_HANGUL[c1] || c1;
+  const hanjaStem = STEM_HANGUL_TO_HANJA[stem] || c0;
+  const hanjaBranch = BRANCH_HANGUL_TO_HANJA[branch] || c1;
   return {
-    ko,
-    hanja: toHanja(ko),
+    ko: stem + branch,
+    hanja: hanjaStem + hanjaBranch,
     stem,
     branch,
     stemElement: ELEMENT_OF_STEM[stem] || "?",
