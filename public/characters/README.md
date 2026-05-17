@@ -25,4 +25,23 @@ Canva Magic Media로 생성한 캐릭터 일러스트를 여기 두세요 (사�
 > "Korean woman in her late 20s, dreamy expression, short or tied-back hair, wearing hoodie and jeans, holding a diary, dawn blue and gold accent, small star accessory, webtoon style illustration, dawn sky background, 1024x1024"
 
 ---
-빈 자리에 두는 placeholder가 필요하면 SVG 더미 사용 가능.
+
+## 현재 상태 (Phase 7)
+
+| 자산 | 상태 |
+|---|---|
+| `unni.svg` / `halmae.svg` / `saebyeok.svg` | ✅ 브랜드 placeholder 자동 사용 중 (1024×1024 SVG) |
+| `unni.png` / `halmae.png` / `saebyeok.png` | ⏸ Canva W1 결과 대기 |
+| `*-9x16.png` (인스타 스토리) | ⏸ Canva W1 결과 대기 |
+
+## Canva PNG 드롭인 방법
+
+1. Canva Magic Media에서 위 영문 프롬프트로 1024×1024 생성
+2. 파일명을 `unni.png` (또는 `halmae.png` / `saebyeok.png`)으로 저장
+3. 본 폴더(`public/characters/`)에 그대로 복사
+4. `src/lib/character-assets.ts`의 `HAS_CANVAS_PNG[id]`를 `true`로 토글
+5. 빌드·배포 — SVG placeholder가 자동으로 PNG로 교체됨
+
+## 인스타 스토리 사이즈
+
+`{id}-9x16.png` (1080×1920) — Phase 9 광고 운영 시 인스타 릴·스토리·틱톡 사용. 동일 프롬프트에 `"vertical 9:16 composition, full body, instagram story optimized"` 추가.

@@ -1,35 +1,33 @@
 /**
  * 랜딩 페이지 — 사장님 정의서 §5 디자인 시스템 + 컨셉 시트 v3 §3 스토리텔링
  * 6개 섹션: Hero → 공감 → 차별점 → 미리보기 → 가격 → CTA
+ *
+ * 헤드 카피 A/B 라우터: /?v=hook1~5 로 5종 분기. 미지정 시 hook1 기본.
  */
 
 import Link from "next/link";
+import { pickHook } from "@/lib/headlines";
 
-const HOOK_HEADLINES = [
-  '"내 사주에 \'다음 사랑\'이 정말 있다고요?"',
-  '"2026년 6월, 언니에게 일어날 3가지 변화"',
-  '"카톡 답장 8번 다시 쓰셨으면, 사주가 답해요"',
-  '"3,247명 미시녀가 본 \'이부망천 사주\'"',
-  '"38세 돌싱 1년차, 다시 시작할 시기가 왔어요"'
-];
-
-export default function Landing() {
+export default function Landing({ searchParams }: { searchParams?: { v?: string } }) {
+  const hook = pickHook(searchParams?.v);
   return (
     <div className="space-y-12 pt-8">
       {/* Hero */}
       <section className="text-center pt-6">
         <div className="serif text-6xl font-bold text-wine leading-none tracking-tight">팔자고</div>
         <div className="text-[10px] tracking-[0.3em] text-ink-muted mt-1">PAL-JA-GO · 八字考</div>
-        <h1 className="serif text-2xl font-bold text-ink mt-8 leading-snug">
+        <p className="serif text-sm text-wine mt-6 leading-relaxed">{hook.copy}</p>
+        <h1 className="serif text-2xl font-bold text-ink mt-3 leading-snug">
           이번엔 진짜<br/>마지막 사랑일까.<br/>
           <span className="text-wine">사주가 답합니다.</span>
         </h1>
         <p className="serif italic text-sm text-ink-soft mt-4 leading-relaxed">
-          "미시녀 언니의 옆자리,<br/>그 한 줄 위로."
+          &ldquo;미시녀 언니의 옆자리,<br/>그 한 줄 위로.&rdquo;
         </p>
         <Link
           href="/input"
           className="inline-block mt-8 wine-grad text-white font-medium px-8 py-4 rounded-full shadow-lg shadow-wine/20"
+          data-hook={`hook${hook.idx + 1}`}
         >
           무료로 한 줄 받기 →
         </Link>

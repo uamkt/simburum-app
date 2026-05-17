@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "팔자고 — 미시녀 언니의 옆자리, 그 한 줄 위로",
     description: "이번엔 진짜 마지막 사랑일까. 사주가 답합니다.",
-    images: ["/og-image.png"],
+    images: [{ url: "/og", width: 1200, height: 630, alt: "팔자고 — 미시녀 언니의 옆자리" }],
     locale: "ko_KR",
     type: "website"
   },

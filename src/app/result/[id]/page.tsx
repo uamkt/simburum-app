@@ -2,9 +2,11 @@
  * 결과지 페이지 — 사장님 미시녀 결과지 샘플 v1.0의 5축 톤 그대로
  */
 
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getOrder } from "@/lib/db";
 import { CHARACTERS } from "@/lib/persona";
+import { characterImagePath } from "@/lib/character-assets";
 import SatisfactionForm from "@/components/result/SatisfactionForm";
 
 export const dynamic = "force-dynamic";
@@ -55,15 +57,22 @@ export default async function ResultPage({ params }: { params: { id: string } })
       </header>
 
       {/* 캐릭터 매칭 */}
-      <section className="rounded-2xl bg-white/80 p-5 border border-hanji-deep flex gap-3 items-center">
-        <div className="w-14 h-14 rounded-full flex items-center justify-center serif text-2xl font-bold text-white"
-             style={{background: `linear-gradient(135deg, ${char.color.primary}, ${char.color.accent})`}}>
-          {char.name.slice(0,1)}
+      <section className="rounded-2xl bg-white/80 p-5 border border-hanji-deep flex gap-4 items-center">
+        <div className="w-20 h-20 rounded-full overflow-hidden flex-shrink-0 border-2"
+             style={{borderColor: char.color.primary}}>
+          <Image
+            src={characterImagePath(char.id)}
+            alt={`${char.name} (${char.romaji}) 캐릭터`}
+            width={160}
+            height={160}
+            className="w-full h-full object-cover"
+            priority
+          />
         </div>
         <div className="flex-1">
           <div className="serif font-bold text-ink">{char.name} · {char.romaji}</div>
           <div className="text-[10px] text-ink-muted">{char.archetype} · {char.ageRange}</div>
-          <p className="serif italic text-sm text-wine mt-2 leading-relaxed">"{char.signature}"</p>
+          <p className="serif italic text-sm text-wine mt-2 leading-relaxed">&ldquo;{char.signature}&rdquo;</p>
         </div>
       </section>
 

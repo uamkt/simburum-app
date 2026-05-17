@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="새벽 SAEBYEOK placeholder">
+  <defs>
+    <linearGradient id="saebyeokBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1F2C44"/>
+      <stop offset="1" stop-color="#E9B87D"/>
+    </linearGradient>
+    <radialGradient id="saebyeokGlow" cx="0.5" cy="0.45" r="0.55">
+      <stop offset="0" stop-color="#FCF6E9" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FCF6E9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#saebyeokBg)"/>
+  <rect width="1024" height="1024" fill="url(#saebyeokGlow)"/>
+  <circle cx="512" cy="430" r="220" fill="#F5ECD5" opacity="0.95"/>
+  <text x="512" y="475" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="220" font-weight="700" fill="#1F2C44">새</text>
+  <text x="200" y="180" font-size="48" fill="#E9B87D">★</text>
+  <text x="820" y="240" font-size="32" fill="#E9B87D" opacity="0.8">★</text>
+  <text x="150" y="700" font-size="28" fill="#E9B87D" opacity="0.6">★</text>
+  <text x="512" y="800" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="86" fill="#FCF6E9" letter-spacing="0.08em">SAEBYEOK · 새벽</text>
+  <text x="512" y="880" text-anchor="middle" font-family="'Pretendard', sans-serif" font-size="36" fill="#FCF6E9" opacity="0.7">Innocent + Lover · 27세</text>
+  <text x="512" y="950" text-anchor="middle" font-family="'Pretendard', sans-serif" font-size="28" fill="#FCF6E9" opacity="0.5">Canva Magic Media 일러스트 대기 중</text>
+</svg>
