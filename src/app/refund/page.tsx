@@ -3,8 +3,10 @@ export const metadata = { title: "환불·청약철회 — 팔자고" };
 export default function Refund() {
   return (
     <article className="pt-6 pb-12">
-      <h1 className="serif text-2xl font-bold text-wine">환불·청약철회 안내</h1>
-      <p className="text-xs text-ink-muted mt-2">옵션 ② DOCX §6 기반 · 2026-05-17 시행</p>
+      <header className="border-b border-hanji-deep pb-4">
+        <h1 className="serif text-2xl font-bold text-wine">환불·청약철회 안내</h1>
+        <p className="text-[10px] text-wine mt-1 font-medium">⚠ v1.0 초안 · 변호사 검수 전 · 시행일 2026-05-18</p>
+      </header>
 
       <div className="mt-6 space-y-4 text-sm">
         <div className="rounded-xl bg-hanji-soft p-4 border border-gold/40">
@@ -36,6 +38,19 @@ export default function Refund() {
         <div className="rounded-xl bg-wine/10 p-4 border border-wine/30 text-xs">
           ※ Premium 부적 키링은 배송 시작 전 100% 환불, 배송 시작 후에는 굿즈 단가(약 2,500원) 차감 후 환불됩니다.
         </div>
+
+        <div>
+          <h2 className="serif font-bold text-ink">법적 근거 및 분쟁 해결</h2>
+          <ul className="mt-2 space-y-1 text-xs leading-relaxed text-ink-soft">
+            <li>· 전자상거래 등에서의 소비자보호에 관한 법률 §17 (청약철회) · §18 (효과)</li>
+            <li>· 디지털 콘텐츠는 §17 ② 5호에 따라 제공 개시 후 청약철회가 제한될 수 있으며, 본 서비스는 결과지 발급 시점을 제공 개시 시점으로 봅니다.</li>
+            <li>· 분쟁 발생 시 한국소비자원(1372 · kca.go.kr) 또는 전자거래분쟁조정위원회(ecmc.or.kr)를 통한 조정을 신청하실 수 있습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-hanji-deep pt-4 mt-6 text-xs text-ink-muted">
+        문의: help@paljago.co.kr · 카카오톡 채널 @paljago
       </div>
     </article>
   );
