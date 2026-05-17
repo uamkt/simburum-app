@@ -12,7 +12,7 @@
  */
 
 import { ImageResponse } from "next/og";
-import { HOOK_HEADLINES } from "@/lib/headlines";
+import { pickHook } from "@/lib/headlines";
 
 export const runtime = "edge";
 
@@ -33,8 +33,7 @@ export async function GET(req: Request) {
   const char = CHARS[charParam] || CHARS.unni;
   const charId = char === CHARS[charParam] ? charParam : "unni";
 
-  const hookMatch = (v || "").match(/^hook([1-5])$/);
-  const hookCopy = hookMatch ? HOOK_HEADLINES[parseInt(hookMatch[1], 10) - 1] : null;
+  const hookCopy = v ? pickHook(v).copy : null;
   const headline = headlineParam || hookCopy || "이번엔 진짜 마지막 사랑일까. 사주가 답합니다.";
 
   // 캐릭터 PNG를 절대 URL로 변환 (Edge runtime은 self-fetch 지원)

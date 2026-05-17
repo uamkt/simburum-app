@@ -36,6 +36,11 @@ export async function saveOrder(o: OrderRecord) {
 }
 
 export async function getOrder(orderId: string): Promise<OrderRecord | null> {
+  // 샘플 결과지 fixture — KV 호출 없이 즉시 반환 (W3 광고·내부 검토용)
+  if (orderId.startsWith("sample-")) {
+    const { getSampleOrder } = await import("./mock-result");
+    return getSampleOrder(orderId);
+  }
   return (await kv.get<OrderRecord>(`order:${orderId}`)) || null;
 }
 
