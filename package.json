@@ -1,0 +1,36 @@
+{
+  "name": "paljago",
+  "version": "0.1.0",
+  "private": true,
+  "description": "팔자고 (PAL-JA-GO) — 이부망천 미시녀의 팔자고치는 이성운세 / MISI-LOVE v3",
+  "author": "UAM Korea Tech / 박무진",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.27.0",
+    "@tosspayments/payment-widget-sdk": "^0.12.1",
+    "@vercel/kv": "^2.0.0",
+    "clsx": "^2.1.1",
+    "lunar-javascript": "^1.6.12",
+    "next": "14.2.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.19",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "14.2.5",
+    "postcss": "^8.4.40",
+    "tailwindcss": "^3.4.7",
+    "typescript": "^5.5.3"
+  }
+}

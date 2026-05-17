@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/PretendardVariable.woff2") format("woff2-variations");
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+}
+
+html, body {
+  background: linear-gradient(180deg, #FCF6E9 0%, #F5ECD5 100%);
+  color: #1A1318;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.serif { font-family: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif; }
+
+.wine-grad { background: linear-gradient(135deg, #7A1E2C 0%, #D4A574 100%); }
+.dawn-grad { background: linear-gradient(135deg, #1F2C44 0%, #E9B87D 100%); }
+.magnolia-grad { background: linear-gradient(135deg, #A78BBF 0%, #88A48A 100%); }
+
+.cert-paper {
+  background: linear-gradient(180deg, #FCF6E9, #F5ECD5);
+  border: 1pt solid #C8B89A;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+}
+
+.blur-lock { filter: blur(4px); user-select: none; pointer-events: none; }

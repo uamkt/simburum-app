@@ -1,0 +1,140 @@
+/**
+ * 결과지 페이지 — 사장님 미시녀 결과지 샘플 v1.0의 5축 톤 그대로
+ */
+
+import { notFound } from "next/navigation";
+import { getOrder } from "@/lib/db";
+import { CHARACTERS } from "@/lib/persona";
+import SatisfactionForm from "@/components/result/SatisfactionForm";
+
+export const dynamic = "force-dynamic";
+
+export default async function ResultPage({ params }: { params: { id: string } }) {
+  const order = await getOrder(params.id);
+  if (!order || order.status !== "ISSUED" || !order.interpretation) return notFound();
+
+  const i = order.interpretation;
+  const char = CHARACTERS[order.characterId];
+  const calMonths = i.calendar12 || [];
+  const star = (s: string) => s.startsWith("6월") || s.startsWith("12월");
+
+  return (
+    <article className="pt-6 pb-12 space-y-8">
+      {/* 헤더 + 발급 정보 */}
+      <header className="cert-paper rounded-2xl px-6 py-7 relative">
+        <div className="absolute right-4 top-4 w-12 h-12 border-2 border-wine rounded-full flex items-center justify-center serif font-bold text-wine rotate-6 bg-hanji-soft/80">
+          {char.id === "halmae" ? "占" : char.id === "saebyeok" ? "辰" : "印"}
+        </div>
+        <div className="text-[10px] tracking-[0.3em] text-gold-deep text-center">★ 팔자고 · 결말 한 줄 ★</div>
+        <h1 className="serif text-2xl font-bold text-ink text-center mt-2 leading-snug">{i.headline}</h1>
+
+        {/* 사주 8자 */}
+        <div className="grid grid-cols-4 gap-2 mt-6 text-center">
+          {[order.saju.year, order.saju.month, order.saju.day, order.saju.hour].map((p, idx) => (
+            <div key={idx} className={`rounded-lg p-2 ${idx === 2 ? "bg-wine text-white" : "bg-white/70"}`}>
+              <div className="text-[9px] opacity-70">{["年柱","月柱","日柱(나)","時柱"][idx]}</div>
+              <div className="serif text-xl font-bold">{p.hanja}</div>
+              <div className="text-[9px] mt-1">{p.ko}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* 오행 분포 */}
+        <div className="mt-4 flex justify-around text-[10px] text-ink-soft">
+          {(["목","화","토","금","수"] as const).map(k => (
+            <div key={k} className="text-center">
+              <div className="serif text-sm font-bold text-wine">{order.saju.elementPercent[k]}%</div>
+              <div>{k}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-[10px] text-ink-muted text-center mt-4 border-t border-dashed border-hanji-deep pt-2">
+          No. {order.orderId} · 발행 {new Date(order.issuedAt!).toLocaleDateString("ko-KR")}
+        </div>
+      </header>
+
+      {/* 캐릭터 매칭 */}
+      <section className="rounded-2xl bg-white/80 p-5 border border-hanji-deep flex gap-3 items-center">
+        <div className="w-14 h-14 rounded-full flex items-center justify-center serif text-2xl font-bold text-white"
+             style={{background: `linear-gradient(135deg, ${char.color.primary}, ${char.color.accent})`}}>
+          {char.name.slice(0,1)}
+        </div>
+        <div className="flex-1">
+          <div className="serif font-bold text-ink">{char.name} · {char.romaji}</div>
+          <div className="text-[10px] text-ink-muted">{char.archetype} · {char.ageRange}</div>
+          <p className="serif italic text-sm text-wine mt-2 leading-relaxed">"{char.signature}"</p>
+        </div>
+      </section>
+
+      {/* 축들 */}
+      {Object.entries(i.axes || {}).map(([key, ax]: any) => (
+        <section key={key} className="rounded-2xl bg-white/80 p-5 border border-hanji-deep">
+          <h2 className="serif text-lg font-bold text-wine mb-3">{ax.title}</h2>
+          {ax.lines && (
+            <div className="space-y-2 text-sm text-ink leading-relaxed">
+              {ax.lines.map((ln: string, idx: number) => <p key={idx}>{ln}</p>)}
+            </div>
+          )}
+          {ax.days7 && (
+            <div>
+              <div className="text-xs font-bold text-wine mb-2">7일 액션</div>
+              <ol className="space-y-1 text-sm">
+                {ax.days7.map((d: string, idx: number) => (
+                  <li key={idx} className="flex gap-2"><span className="text-wine font-bold">{idx+1}.</span> {d}</li>
+                ))}
+              </ol>
+              {ax.days30 && order.tier === "Premium" && (
+                <details className="mt-4">
+                  <summary className="text-xs font-bold text-wine cursor-pointer">30일 액션 보기 (Premium)</summary>
+                  <ol className="grid grid-cols-2 gap-2 mt-3 text-xs">
+                    {ax.days30.map((d: string, idx: number) => (
+                      <li key={idx} className="rounded-lg bg-hanji-soft p-2"><b>Day {idx+1}.</b> {d}</li>
+                    ))}
+                  </ol>
+                </details>
+              )}
+            </div>
+          )}
+          {ax.text && <p className="text-sm text-ink leading-relaxed">{ax.text}</p>}
+        </section>
+      ))}
+
+      {/* 자살예방 안내 (selfHarmSignal 또는 항상 푸터에) */}
+      <section className="rounded-2xl bg-wine/10 border border-wine/30 p-4 text-xs leading-relaxed">
+        <span className="serif font-bold text-wine">언니, 잠깐.</span> 마음이 많이 힘들 때는 사주는 잠시 접어두고,
+        24시간 무료인 <b>1393 자살예방상담전화</b>에 한 번만 전화해 주세요. 전문가가 옆에서 같이 들어줄 거예요.
+      </section>
+
+      {/* 12개월 캘린더 (Premium) */}
+      {calMonths.length > 0 && (
+        <section className="rounded-2xl bg-white/80 p-5 border border-hanji-deep">
+          <h2 className="serif text-lg font-bold text-wine mb-3">1년 인연 캘린더</h2>
+          <div className="grid grid-cols-2 gap-2">
+            {calMonths.map((m, idx) => (
+              <div key={idx} className={`rounded-lg p-2 text-xs ${star(m.month) ? "bg-wine/10 border border-wine/30" : "bg-hanji-soft"}`}>
+                <div className="font-bold text-wine">{m.month}{star(m.month) && " ★"}</div>
+                <div className="text-ink mt-0.5">{m.keyword}</div>
+                <div className="text-ink-soft text-[10px] mt-1 leading-snug">{m.comment}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 만족도 평가 — A/S 자동 환불 트리거 */}
+      <section className="text-center">
+        <div className="text-xs text-ink-muted mb-2">결과지 만족도를 알려주세요</div>
+        <SatisfactionForm orderId={order.orderId} />
+      </section>
+
+      {/* 법무 안내 */}
+      <section className="text-[10px] text-ink-muted leading-relaxed border-t border-hanji-deep pt-4">
+        ※ 본 콘텐츠는 오락·자기성찰·정서지지 목적이며, 의학·법률·결혼/이혼 결정의 근거로 사용되지 않습니다.
+        이혼·결혼·임신에 대한 단정적 진단을 하지 않으며, 사주 결과는 참고용입니다.
+        외도·바람 같은 단정 단어는 '마음의 변화/관심의 이동'으로 표현하며, 외모·체형·나이 비하는 일절 사용하지 않습니다.
+      </section>
+    </article>
+  );
+}
+
