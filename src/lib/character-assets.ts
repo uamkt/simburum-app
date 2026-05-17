@@ -12,9 +12,10 @@ import type { CharacterId } from "./persona";
 const HAS_CANVAS_PNG: Record<CharacterId, boolean> = {
   // Canva PNG 업로드 후 해당 줄을 true 로 토글 (또는 빌드 시 fs.existsSync로 자동 감지하는 게 더 안전한데
   // Next.js Edge 런타임 호환을 위해 명시 토글로 유지)
-  unni: false,
-  halmae: false,
-  saebyeok: false
+  // 2026-05-18: 3종 모두 Canva Magic Design 생성·익스포트 완료 (1024×1280 PNG)
+  unni: true,      // U2 — Korean woman late 30s, bob hair, beige knit, tea cup + notebook
+  halmae: true,    // H2 — grandmother late 60s, gray bun, green nubi jeogori, paper amulet
+  saebyeok: true   // S7 — Korean woman 27, hoodie, diary, dawn blue + candle
 };
 
 export function characterImagePath(id: CharacterId): string {

@@ -26,13 +26,18 @@ Canva Magic Media로 생성한 캐릭터 일러스트를 여기 두세요 (사�
 
 ---
 
-## 현재 상태 (Phase 7)
+## 현재 상태 (Phase 7-B · 2026-05-18)
 
 | 자산 | 상태 |
 |---|---|
-| `unni.svg` / `halmae.svg` / `saebyeok.svg` | ✅ 브랜드 placeholder 자동 사용 중 (1024×1024 SVG) |
-| `unni.png` / `halmae.png` / `saebyeok.png` | ⏸ Canva W1 결과 대기 |
-| `*-9x16.png` (인스타 스토리) | ⏸ Canva W1 결과 대기 |
+| `unni.png` / `halmae.png` / `saebyeok.png` | ✅ **Canva Magic Design 생성 완료** (1024×1280, 운영 중) |
+| `unni.svg` / `halmae.svg` / `saebyeok.svg` | 🟡 fallback placeholder (HAS_CANVAS_PNG 토글 시 자동 분기) |
+| `*-9x16.png` (인스타 스토리) | ⏸ W3 광고 운영 시점에 별도 발주 |
+
+### Canva 디자인 ID (편집 시 참조)
+- 언니(UNNI): `DAHJ8Ptq0kE` · https://www.canva.com/d/9ZVeyuhOphwV5j-
+- 할매(HALMAE): `DAHJ8CBzmRs` · https://www.canva.com/d/9gWJwcOQtLIHvjw
+- 새벽(SAEBYEOK): `DAHJ8MutwiU` · https://www.canva.com/d/eTBHmkW3_YM_XfL
 
 ## Canva PNG 드롭인 방법
 
