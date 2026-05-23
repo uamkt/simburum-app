@@ -24,8 +24,10 @@ export default async function ResultPage({ params }: { params: { id: string } })
     <article className="pt-6 pb-12 space-y-8">
       {/* 헤더 + 발급 정보 */}
       <header className="cert-paper rounded-2xl px-6 py-7 relative">
-        <div className="absolute right-4 top-4 w-12 h-12 border-2 border-wine rounded-full flex items-center justify-center serif font-bold text-wine rotate-6 bg-hanji-soft/80">
-          {char.id === "halmae" ? "占" : char.id === "saebyeok" ? "辰" : "印"}
+        {/* 자운 원장 인장(印章) — 자색 테두리 + "紫雲" 한자 */}
+        <div className="absolute right-4 top-4 w-12 h-12 border-2 rounded-full flex items-center justify-center serif font-bold rotate-6 bg-hanji-soft/80 text-[15px]"
+             style={{ borderColor: char.color.primary, color: char.color.primary }}>
+          紫雲
         </div>
         <div className="text-[10px] tracking-[0.3em] text-gold-deep text-center">★ 팔자고 · 결말 한 줄 ★</div>
         <h1 className="serif text-2xl font-bold text-ink text-center mt-2 leading-snug">{i.headline}</h1>
@@ -70,9 +72,9 @@ export default async function ResultPage({ params }: { params: { id: string } })
           />
         </div>
         <div className="flex-1">
-          <div className="serif font-bold text-ink">{char.name} · {char.romaji}</div>
-          <div className="text-[10px] text-ink-muted">{char.archetype} · {char.ageRange}</div>
-          <p className="serif italic text-sm text-wine mt-2 leading-relaxed">&ldquo;{char.signature}&rdquo;</p>
+          <div className="serif font-bold text-ink">{char.name} {char.title} · {char.hanja}</div>
+          <div className="text-[10px] text-ink-muted">{char.background} · {char.ageRange}</div>
+          <p className="serif italic text-sm mt-2 leading-relaxed" style={{ color: char.color.primary }}>&ldquo;{char.signature}&rdquo;</p>
         </div>
       </section>
 
@@ -111,8 +113,8 @@ export default async function ResultPage({ params }: { params: { id: string } })
 
       {/* 자살예방 안내 (selfHarmSignal 또는 항상 푸터에) */}
       <section className="rounded-2xl bg-wine/10 border border-wine/30 p-4 text-xs leading-relaxed">
-        <span className="serif font-bold text-wine">언니, 잠깐.</span> 마음이 많이 힘들 때는 사주는 잠시 접어두고,
-        24시간 무료인 <b>1393 자살예방상담전화</b>에 한 번만 전화해 주세요. 전문가가 옆에서 같이 들어줄 거예요.
+        <span className="serif font-bold text-wine">잠시만요.</span> 마음이 많이 힘드실 때는 사주는 잠시 접어두시고,
+        24시간 무료인 <b>1393 자살예방상담전화</b>에 한 번만 전화해 주세요. 전문 상담사가 옆에서 함께 들어드립니다.
       </section>
 
       {/* 12개월 캘린더 (Premium) */}
@@ -130,6 +132,28 @@ export default async function ResultPage({ params }: { params: { id: string } })
           </div>
         </section>
       )}
+
+      {/* A4 PDF 다운로드 + 인쇄 보기 (v4 §5) */}
+      <section className="rounded-2xl bg-hanji-soft p-4 border border-hanji-deep">
+        <div className="text-xs font-bold text-wine mb-2">자운 원장 인장 결과지 (A4)</div>
+        <div className="flex flex-col gap-2">
+          <a
+            href={`/api/result/${order.orderId}/pdf`}
+            className="block text-center text-sm wine-grad text-white font-medium py-3 rounded-xl"
+            data-test="download-pdf"
+          >
+            A4 PDF 다운로드 →
+          </a>
+          <a
+            href={`/result/${order.orderId}/print`}
+            target="_blank"
+            rel="noopener"
+            className="block text-center text-xs text-wine border border-wine rounded-xl py-2"
+          >
+            인쇄 페이지 열기 (⌘P로 직접 저장)
+          </a>
+        </div>
+      </section>
 
       {/* 만족도 평가 — A/S 자동 환불 트리거 */}
       <section className="text-center">

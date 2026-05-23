@@ -1,58 +1,79 @@
-# 캐릭터 이미지 자리
+# 자운 원장(紫雲) 캐릭터 이미지 자리
 
-Canva Magic Media로 생성한 캐릭터 일러스트를 여기 두세요 (사장님 W1 결정사항).
+> **v4 (2026-05-23 박무진 대표 결정):** 3캐릭터(언니·할매·새벽) → 자운 원장(紫雲) 단일 IP 전환.
+> 상세 발주서: `docs/CANVA_BRIEF_JAUN_2026-05-23.md`
+> v3 자산은 `_archive_2026-05-23/` 폴더 백업.
 
-## 필요한 파일
+## 필요한 파일 (자운 원장 단일 IP)
 
-| 파일명 | 캐릭터 | 사이즈 | 비고 |
-|---|---|---|---|
-| `unni.png` | 언니 (UNNI) | 1024×1024 | 단발머리, 따뜻한 미소, 베이지 니트 |
-| `halmae.png` | 할매 (HALMAE) | 1024×1024 | 회색 누비저고리, 잿빛 머리 |
-| `saebyeok.png` | 새벽 (SAEBYEOK) | 1024×1024 | 짧은 머리/묶음, 후드티, 다이어리 |
-| `unni-9x16.png` | 언니 인스타 스토리 | 1080×1920 | 결과지 카드용 |
-| `halmae-9x16.png` | 할매 인스타 스토리 | 1080×1920 | |
-| `saebyeok-9x16.png` | 새벽 인스타 스토리 | 1080×1920 | |
+### 메인 4종
+| 파일명 | 사이즈 | 용도 |
+|---|---|---|
+| `jaun.png` | 1024×1280 | 사이트 헤더·결과지 메인·OG 이미지 |
+| `jaun-a4.png` | 2480×3508 | A4 결과지 PDF 표지 (300dpi) |
+| `jaun-square.png` | 1080×1080 | 당근 비즈프로필·인스타피드·카톡채널 |
+| `jaun-9x16.png` | 1080×1920 | 인스타 릴스·유튜브 쇼츠 광고 |
 
-## Canva Magic Media 프롬프트 (영문)
+### 보조 5종
+| 파일명 | 사이즈 | 용도 |
+|---|---|---|
+| `jaun-seal.png` | 600×600 | 자운 원장 인장(印章, 결과지 도장 자리) |
+| `jaun-signature.png` | 800×300 | 친필 사인 (결과지 발급자 서명) |
+| `jaun-banner.png` | 1920×600 | 사이트 메인 히어로 배너 |
+| `jaun-card-daangn-{1~5}.png` | 1080×1080 × 5 | 당근 비즈 카드뉴스 5종 |
+| `jaun-katalk-profile.png` | 640×640 | 카카오 1:1 채널 프로필 |
 
-### 언니 (UNNI)
-> "Korean woman in her late 30s, soft warm smile, short bob hair, wearing beige knit and black slacks, holding a notebook and tea cup, dark wine and gold color palette, webtoon style illustration, hanji paper background, 1024x1024"
+## 자운 원장 백스토리 (캔바 작업자 참조)
 
-### 할매 (HALMAE)
-> "Korean grandmother in her late 60s, gentle wise face, gray hair tied back, wearing gray nubi jeogori traditional jacket, holding a small paper amulet, magnolia purple and pine green palette, webtoon style illustration, hanji paper background, 1024x1024"
+- **호(號)**: 자운(紫雲) — 자줏빛 구름, 길조의 상징
+- **나이**: 48세 한국 남성
+- **학력**: 동국대학교 불교학과 학사
+- **경력**: 조계종 출가 약 10년 → 환속 후 철학관 원장
+- **전문**: 사주명리학(자평진전·적천수·궁통보감), 작명, 동양철학
+- **시그니처**: "단정하지 않습니다. 결의 방향만 보여드립니다."
 
-### 새벽 (SAEBYEOK)
-> "Korean woman in her late 20s, dreamy expression, short or tied-back hair, wearing hoodie and jeans, holding a diary, dawn blue and gold accent, small star accessory, webtoon style illustration, dawn sky background, 1024x1024"
+## 톤 3합 — 신비성 + 학문성 + 현실성
 
----
+- **신비성**: 손목·책상 위 단주(念珠) 미세 노출 / 깊고 정적인 눈빛 / 절제된 미소
+- **학문성**: 배경 책장에 불교 경전(금강경·법화경) + 명리 고전(子平眞詮·滴天髓·窮通寶鑑)
+- **현실성**: 짙은 네이비 또는 차콜 양복 + 흰 셔츠 노타이 / 호두 원목 책상 / 만년필·가죽 노트·닫힌 노트북
 
-## 현재 상태 (Phase 7-B · 2026-05-18)
+## 금기 (캐릭터 정합성)
 
-| 자산 | 상태 |
-|---|---|
-| `unni.png` / `halmae.png` / `saebyeok.png` | ✅ **Canva Magic Design 생성 완료** (1024×1280, 운영 중) |
-| `unni.svg` / `halmae.svg` / `saebyeok.svg` | 🟡 fallback placeholder (HAS_CANVAS_PNG 토글 시 자동 분기) |
-| `*-9x16.png` (인스타 스토리 1080×1920) | ✅ **W3 광고 자산 생성 완료** |
+- ❌ 승복·도복·한복 착용 (환속 후 신분 위반)
+- ❌ 절·향(線香) 연기·불상 배경 (종교적 호객 시그널)
+- ❌ 수정구슬·타로 카드·점쟁이 손동작 (사주명리 학자 정체성 위반)
+- ❌ 활짝 웃는 표정 (학자적 절제 톤 위반)
 
-### Canva 디자인 ID (편집 시 참조)
-**1024×1280 (1:1 메인 자산)**
-- 언니(UNNI): `DAHJ8Ptq0kE` · https://www.canva.com/d/9ZVeyuhOphwV5j-
-- 할매(HALMAE): `DAHJ8CBzmRs` · https://www.canva.com/d/9gWJwcOQtLIHvjw
-- 새벽(SAEBYEOK): `DAHJ8MutwiU` · https://www.canva.com/d/eTBHmkW3_YM_XfL
+## 색조 코드
 
-**1080×1920 (9:16 인스타 스토리 / 릴 / 틱톡)**
-- 언니(UNNI): `DAHJ8MkFKI8` · https://www.canva.com/d/ry2IS1nHgXgawhW
-- 할매(HALMAE): `DAHJ8LmT7qA` · https://www.canva.com/d/b3Vst_OR0s2iDK1
-- 새벽(SAEBYEOK): `DAHJ8DCaVoo` · https://www.canva.com/d/yFM4sszWe7dz30h
+| 역할 | HEX | 용도 |
+|---|---|---|
+| Primary (자운 자색) | `#4A2C5A` | 인장 테두리, 헤딩, 인물 액센트 |
+| Accent (한지 금) | `#D4A574` | 부제, 한자 강조 |
+| Background (한지 크림) | `#FCF6E9` → `#F5ECD5` | 배경 그라데이션 |
+| Wood Walnut | `#6B4423` | 배경 책장 톤 |
+| Ink (본문) | `#1A1318` | 본문 텍스트 |
 
 ## Canva PNG 드롭인 방법
 
-1. Canva Magic Media에서 위 영문 프롬프트로 1024×1024 생성
-2. 파일명을 `unni.png` (또는 `halmae.png` / `saebyeok.png`)으로 저장
+1. Canva Magic Media에서 위 4종 메인 + 5종 보조 사이즈로 생성
+2. 파일명을 위 표 그대로 사용 (`jaun.png` 등)
 3. 본 폴더(`public/characters/`)에 그대로 복사
-4. `src/lib/character-assets.ts`의 `HAS_CANVAS_PNG[id]`를 `true`로 토글
+4. `src/lib/character-assets.ts`의 `HAS_CANVAS_PNG.jaun`을 `true`로 토글
 5. 빌드·배포 — SVG placeholder가 자동으로 PNG로 교체됨
 
-## 인스타 스토리 사이즈
+## 현재 상태 (2026-05-23)
 
-`{id}-9x16.png` (1080×1920) — Phase 9 광고 운영 시 인스타 릴·스토리·틱톡 사용. 동일 프롬프트에 `"vertical 9:16 composition, full body, instagram story optimized"` 추가.
+| 자산 | 상태 |
+|---|---|
+| `jaun.svg` | ✅ placeholder (자색 그라데이션 + 紫雲 한자 + 백스토리 자막) |
+| `jaun.png` (1024×1280) | ⏸ Canva 발주 대기 |
+| `jaun-a4.png` (A4 300dpi) | ⏸ Canva 발주 대기 |
+| `jaun-square.png` (1080×1080) | ⏸ Canva 발주 대기 |
+| `jaun-9x16.png` (1080×1920) | ⏸ Canva 발주 대기 |
+| 보조 5종 (인장·서명·배너·카드뉴스·카톡프로필) | ⏸ Canva 발주 대기 |
+
+## v3 백업 (`_archive_2026-05-23/`)
+
+3캐릭터 9개 PNG + 3개 SVG + 6개 디자인 ID 매트릭스. 캐릭터 IP 재전환 필요 시 복원 가능.

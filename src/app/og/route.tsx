@@ -1,12 +1,13 @@
 /**
  * 동적 OG 이미지 — 1200×630 SNS 공유 카드
  *
+ * v2 (2026-05-23): 단일 자운 원장(紫雲) IP.
+ *   기존 ?char=unni|halmae|saebyeok 파라미터는 폐기됨 (호환을 위해 무시).
+ *
  * 사용:
- *  - 기본:        /og                            → hook1 + 언니
- *  - 후킹별:      /og?v=hook2                    → HOOK_HEADLINES[1] + 언니
- *  - 캐릭터:      /og?char=halmae                → 할매 + 기본 카피
+ *  - 기본:        /og                            → hook1 + 자운 원장
+ *  - 후킹별:      /og?v=hook2                    → HOOK_HEADLINES[1] + 자운 원장
  *  - 결과지:      /og?headline={URI encoded}     → 개별 발급 카드
- *  - 조합:        /og?v=hook3&char=saebyeok      → 새벽 + hook3
  *
  * Next.js 14 `next/og` ImageResponse · Vercel Edge 런타임.
  */
@@ -18,26 +19,24 @@ export const runtime = "edge";
 
 const SIZE = { width: 1200, height: 630 };
 
-const CHARS = {
-  unni: { name: "언니 · UNNI", sig: "그 사람은 언니 결이 아니에요.", border: "#7A1E2C" },
-  halmae: { name: "할매 · HALMAE", sig: "이번 한 해는 본인부터.", border: "#A78BBF" },
-  saebyeok: { name: "새벽 · SAEBYEOK", sig: "새 사람 와요. 곧.", border: "#1F2C44" }
+// 자운 원장 — 단일 IP
+const JAUN = {
+  name: "자운 원장 · 紫雲",
+  sig: "단정하지 않습니다. 결의 방향만 보여드립니다.",
+  border: "#4A2C5A", // 자운 자색
+  accent: "#D4A574"  // 한지 금
 } as const;
-type CharId = keyof typeof CHARS;
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const headlineParam = url.searchParams.get("headline");
   const v = url.searchParams.get("v");
-  const charParam = (url.searchParams.get("char") || "unni") as CharId;
-  const char = CHARS[charParam] || CHARS.unni;
-  const charId = char === CHARS[charParam] ? charParam : "unni";
 
   const hookCopy = v ? pickHook(v).copy : null;
   const headline = headlineParam || hookCopy || "이번엔 진짜 마지막 사랑일까. 사주가 답합니다.";
 
-  // 캐릭터 PNG를 절대 URL로 변환 (Edge runtime은 self-fetch 지원)
-  const charImageUrl = `${url.origin}/characters/${charId}.png`;
+  // 자운 원장 이미지를 절대 URL로 변환
+  const charImageUrl = `${url.origin}/characters/jaun.png`;
 
   return new ImageResponse(
     (
@@ -51,7 +50,7 @@ export async function GET(req: Request) {
           fontFamily: "serif"
         }}
       >
-        {/* 왼쪽 35% — 캐릭터 일러스트 */}
+        {/* 왼쪽 35% — 자운 원장 일러스트 */}
         <div
           style={{
             width: "35%",
@@ -65,13 +64,13 @@ export async function GET(req: Request) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={charImageUrl}
-            alt={char.name}
+            alt={JAUN.name}
             width={400}
             height={500}
             style={{
               objectFit: "cover",
               borderRadius: 24,
-              border: `4px solid ${char.border}`,
+              border: `4px solid ${JAUN.border}`,
               boxShadow: "0 12px 40px rgba(0,0,0,0.15)"
             }}
           />
@@ -88,10 +87,10 @@ export async function GET(req: Request) {
             padding: "60px 80px 60px 20px"
           }}
         >
-          <div style={{ display: "flex", fontSize: 28, color: "#7A1E2C", letterSpacing: "0.25em", fontWeight: 700 }}>
+          <div style={{ display: "flex", fontSize: 28, color: JAUN.border, letterSpacing: "0.25em", fontWeight: 700 }}>
             팔자고 · 八字考
           </div>
-          <div style={{ display: "flex", fontSize: 88, color: "#7A1E2C", fontWeight: 900, marginTop: 20, letterSpacing: "-0.02em" }}>
+          <div style={{ display: "flex", fontSize: 88, color: JAUN.border, fontWeight: 900, marginTop: 20, letterSpacing: "-0.02em" }}>
             팔자고
           </div>
           <div
@@ -107,9 +106,12 @@ export async function GET(req: Request) {
             {headline}
           </div>
           <div style={{ display: "flex", fontSize: 22, color: "#8A8275", marginTop: 24, fontStyle: "italic" }}>
-            &ldquo;{char.sig}&rdquo;
+            &ldquo;{JAUN.sig}&rdquo;
           </div>
-          <div style={{ display: "flex", fontSize: 20, color: "#7A1E2C", marginTop: 32, letterSpacing: "0.2em" }}>
+          <div style={{ display: "flex", fontSize: 18, color: JAUN.accent, marginTop: 12, letterSpacing: "0.15em" }}>
+            자운 원장 · 동국대 불교학과 · 환속 후 명리상담
+          </div>
+          <div style={{ display: "flex", fontSize: 20, color: JAUN.border, marginTop: 24, letterSpacing: "0.2em" }}>
             paljago.co.kr
           </div>
         </div>

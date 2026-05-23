@@ -191,7 +191,7 @@ export function getSampleOrder(id: string): OrderRecord | null {
     saju: SAMPLE_SAJU,
     birth: SAMPLE_BIRTH,
     userKeyword: "이직",
-    characterId: tier === "Premium" ? "halmae" : tier === "Standard" ? "unni" : "unni",
+    characterId: "jaun",
     interpretation: makeInterpretation(tier),
     createdAt: SAMPLE_CREATED,
     paidAt: SAMPLE_CREATED,

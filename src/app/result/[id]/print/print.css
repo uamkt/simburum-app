@@ -1,0 +1,173 @@
+/* 결과지 인쇄 최적화 — v4 §5 (A4 210×297mm, 자운 자색 #4A2C5A) */
+
+:root {
+  --jaun: #4A2C5A;
+  --gold: #D4A574;
+  --hanji-bg: #FCF6E9;
+  --hanji-line: #E8DEC5;
+  --ink: #1A1318;
+  --ink-soft: #555055;
+  --ink-muted: #8A8275;
+}
+
+.print-root {
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
+  color: var(--ink);
+  background: #FFFFFF;
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.print-page {
+  background: var(--hanji-bg);
+  padding: 20mm 18mm;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  position: relative;
+  min-height: 257mm;  /* A4 297mm - 40mm 여백 */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  page-break-after: always;
+}
+
+.print-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hanji-line);
+  margin-bottom: 16px;
+  font-size: 9pt;
+  color: var(--ink-muted);
+}
+.print-header > div:first-child { color: var(--jaun); letter-spacing: 2px; }
+
+/* 표지 */
+.print-cover { text-align: center; padding-top: 60mm; }
+.cover-brand { font-size: 12pt; color: var(--jaun); letter-spacing: 4px; margin-bottom: 12px; }
+.cover-title { font-size: 32pt; color: var(--jaun); font-weight: 700; margin: 0 0 16px; }
+.cover-sub { font-size: 12pt; color: var(--ink-soft); font-style: italic; margin-bottom: 40px; }
+.cover-headline { font-size: 18pt; color: var(--ink); font-weight: 700; margin: 0 40px 40px; line-height: 1.5; }
+.cover-info-box {
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  padding: 16px 24px;
+  margin: 24px auto;
+  max-width: 380px;
+  text-align: left;
+}
+.cover-info-box > div { display: flex; justify-content: space-between; padding: 4px 0; font-size: 10pt; }
+.cover-info-box span { color: var(--ink-muted); letter-spacing: 2px; }
+.cover-info-box b { color: var(--ink); }
+.cover-issuer { font-size: 11pt; color: var(--jaun); font-style: italic; margin-top: 32px; letter-spacing: 2px; }
+.cover-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--jaun);
+  border-radius: 50%;
+  color: var(--jaun);
+  font-weight: 700;
+  font-size: 16pt;
+  margin-top: 24px;
+  transform: rotate(6deg);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* 사주 8자 */
+.pillar-row { display: flex; gap: 6px; margin: 12px 0; }
+.pillar-cell {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--hanji-line);
+}
+.pillar-cell.day { background: var(--jaun); color: var(--hanji-bg); border-color: var(--jaun); }
+.pillar-label { font-size: 8pt; color: var(--ink-muted); margin-bottom: 4px; }
+.pillar-cell.day .pillar-label { color: rgba(255, 255, 255, 0.85); }
+.pillar-hanja { font-size: 22pt; font-weight: 700; line-height: 1.1; }
+.pillar-ko { font-size: 9pt; margin-top: 2px; opacity: 0.85; }
+
+/* 오행 */
+.elements-row {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.element-cell { text-align: center; }
+.element-percent { font-size: 14pt; font-weight: 700; color: var(--jaun); }
+.element-label { font-size: 8pt; color: var(--ink-soft); margin-top: 2px; }
+
+/* 축 */
+.axis-section { margin-bottom: 18px; }
+.axis-title {
+  font-size: 14pt;
+  font-weight: 700;
+  color: var(--jaun);
+  margin: 0 0 8px;
+  padding-left: 8px;
+  border-left: 3px solid var(--jaun);
+}
+.axis-line { font-size: 10pt; line-height: 1.7; margin: 0 0 6px; }
+.axis-section ol { padding-left: 24px; }
+.axis-section ol li { font-size: 9pt; margin: 4px 0; }
+
+/* 자살예방 박스 */
+.safety-box {
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid var(--jaun);
+  border-radius: 6px;
+  background: rgba(241, 232, 245, 0.5);
+  font-size: 9pt;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.safety-box b:first-child { color: var(--jaun); font-size: 10pt; }
+
+/* 캘린더 */
+.calendar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.calendar-cell {
+  padding: 8px;
+  border: 1px solid var(--hanji-line);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.calendar-cell.star { border-color: var(--jaun); background: #F1E8F5; }
+.calendar-month { font-size: 11pt; font-weight: 700; color: var(--jaun); margin-bottom: 2px; }
+.calendar-keyword { font-size: 9pt; margin-bottom: 2px; }
+.calendar-comment { font-size: 7pt; color: var(--ink-soft); line-height: 1.4; }
+
+/* 화면 전용 안내 */
+.screen-only-tip {
+  margin-top: 24px;
+  padding: 16px;
+  background: #F1E8F580;
+  border: 1px dashed var(--jaun);
+  border-radius: 8px;
+  font-size: 9pt;
+  color: var(--ink-soft);
+}
+.screen-only-tip a { color: var(--jaun); text-decoration: underline; }
+
+/* 인쇄 시 화면 전용 요소 숨김 */
+@media print {
+  @page { size: A4; margin: 0; }
+  body { margin: 0; background: #FFFFFF; }
+  .print-root { padding: 0; max-width: 100%; }
+  .print-page {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    page-break-after: always;
+    min-height: 297mm;
+  }
+  .screen-only-tip { display: none; }
+}

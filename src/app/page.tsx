@@ -1,8 +1,14 @@
 /**
- * 랜딩 페이지 — 사장님 정의서 §5 디자인 시스템 + 컨셉 시트 v3 §3 스토리텔링
- * 6개 섹션: Hero → 공감 → 차별점 → 미리보기 → 가격 → CTA
+ * 랜딩 페이지 v4 (2026-05-23) — 자운 원장(紫雲) 단일 IP 톤 정렬.
  *
- * 헤드 카피 A/B 라우터: /?v=hook1~5 로 5종 분기. 미지정 시 hook1 기본.
+ * 변경:
+ *   - "언니가 짚어드립니다" → "자운 원장이 짚어드립니다"
+ *   - "미시녀 언니의 옆자리, 그 한 줄 위로" → "결의 방향, 한 줄로 짚어드립니다"
+ *   - 친근 반말체 → 학자적 절제 경어체
+ *   - 4채널 통합(당근·웹·전화상담·A4 PDF) 차별점 신설
+ *   - FAQ 3번 (남성 결제) v4 톤 정렬
+ *
+ * 헤드 카피 A/B 라우터: /?v=hook1~25 분기. 미지정 시 hook1 기본.
  */
 
 import Link from "next/link";
@@ -22,36 +28,51 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
           <span className="text-wine">사주가 답합니다.</span>
         </h1>
         <p className="serif italic text-sm text-ink-soft mt-4 leading-relaxed">
-          &ldquo;미시녀 언니의 옆자리,<br/>그 한 줄 위로.&rdquo;
+          &ldquo;단정하지 않습니다.<br/>결의 방향만 보여드립니다.&rdquo;
         </p>
+        <p className="text-[11px] text-ink-muted mt-2">— 자운 원장 (紫雲)</p>
         <Link
           href="/input"
           className="inline-block mt-8 wine-grad text-white font-medium px-8 py-4 rounded-full shadow-lg shadow-wine/20"
           data-hook={`hook${hook.idx + 1}`}
         >
-          무료로 한 줄 받기 →
+          결의 방향 받기 →
         </Link>
         <p className="text-[11px] text-ink-muted mt-4">2분 입력 · 결과지 1장 무료 미리보기</p>
       </section>
 
       {/* 공감 — 페르소나 직격 */}
       <section className="rounded-2xl bg-white/70 p-6 border border-hanji-deep">
-        <h2 className="serif text-lg font-bold text-wine mb-4">이런 분께</h2>
+        <h2 className="serif text-lg font-bold text-wine mb-4">이런 분께 권합니다</h2>
         <ul className="space-y-3 text-sm text-ink leading-relaxed">
-          <li className="flex gap-2"><span className="text-wine">·</span>카톡 답장을 8번 다시 쓰고 결국 못 보낸 분</li>
-          <li className="flex gap-2"><span className="text-wine">·</span>전 남편 SNS를 매일 보고 계신 분</li>
-          <li className="flex gap-2"><span className="text-wine">·</span>"다시 사랑할 수 있을까" 새벽 2시에 묻는 분</li>
+          <li className="flex gap-2"><span className="text-wine">·</span>카톡 답장을 여덟 번 다시 쓰고 결국 보내지 못한 분</li>
+          <li className="flex gap-2"><span className="text-wine">·</span>전 배우자의 SNS를 매일 확인하시는 분</li>
+          <li className="flex gap-2"><span className="text-wine">·</span>&ldquo;다시 사랑할 수 있을까&rdquo; 새벽 두 시에 자문하시는 분</li>
         </ul>
       </section>
 
-      {/* 차별점 3가지 */}
+      {/* 자운 원장 소개 — v4 핵심 권위 섹션 */}
+      <section className="rounded-2xl cert-paper p-6 relative">
+        <div className="absolute right-4 top-4 w-12 h-12 border-2 border-wine rounded-full flex items-center justify-center serif font-bold text-wine rotate-6 bg-hanji-soft/80 text-base">
+          紫雲
+        </div>
+        <h2 className="serif text-lg font-bold text-wine mb-3">자운 원장 (紫雲)</h2>
+        <div className="text-xs text-ink-soft leading-relaxed space-y-2">
+          <p>동국대학교 불교학과 학사 졸업. 조계종 출가 약 십여 년 후 환속(還俗).</p>
+          <p>현 철학관 원장 겸 명리상담 전문. 자평진전(子平眞詮)·적천수(滴天髓)·궁통보감(窮通寶鑑) 연구.</p>
+          <p className="serif italic text-wine pt-2">&ldquo;단정하지 않습니다. 결의 방향만 보여드립니다.&rdquo;</p>
+        </div>
+      </section>
+
+      {/* 차별점 4가지 (v4 — 4채널 통합) */}
       <section>
         <h2 className="serif text-lg font-bold text-wine mb-4 text-center">팔자고의 결</h2>
         <div className="space-y-3">
           {[
-            ["언니가 짚어드립니다", "점쟁이도 도사도 아닌 친구 언니의 한 줄. 위로 80% + 직설 20%."],
-            ["사주 5축 결과지", "끌리는 이성 패턴 · 현재 인연 · 새 인연 시기 · 자존감 회복 · '이번엔 다를 수 있어요'."],
-            ["1년 인연 캘린더 (Premium)", "12개월 흐름과 6월·12월 ★ 결의 인연 신호. 종이 부적 키링 동봉."]
+            ["자운 원장이 직접 짚어드립니다", "동국대 불교학과 출신 + 조계종 환속 + 명리상담 전문. 단정 회피, 결의 방향만."],
+            ["사주 5축 결과지", "끌리는 이성 패턴 · 현재 인연 · 새 인연 시기 · 자존감 회복 · '이번엔 다를 수 있습니다'."],
+            ["A4 PDF 인장 결과지", "자운 원장 인장(印章)이 찍힌 A4 결과지. 디지털 다운로드 + 인쇄 봉투 배송 옵션."],
+            ["30분 전화상담 (Premium)", "결과지 5축 중 가장 궁금한 1~2축을 자운 원장이 직접 30분 통화로 심층 해설."]
           ].map(([t, d]) => (
             <div key={t} className="rounded-xl bg-hanji-soft p-4 border border-hanji-deep">
               <div className="serif font-bold text-ink">{t}</div>
@@ -61,29 +82,30 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
         </div>
       </section>
 
-      {/* 미리보기 (블러) */}
+      {/* 미리보기 (블러) — 자운 원장 톤 */}
       <section>
         <h2 className="serif text-lg font-bold text-wine mb-4 text-center">결과지 미리보기</h2>
         <div className="cert-paper rounded-2xl p-5 relative">
           <div className="text-[10px] tracking-[0.3em] text-gold-deep text-center">★ 팔자고 · 결말 한 줄 ★</div>
           <h3 className="serif text-lg font-bold text-center mt-2 text-ink">끌리는 이성 패턴</h3>
           <p className="text-sm text-ink-soft leading-relaxed mt-3 blur-lock">
-            언니는 乙酉(을·유) 일주라, 한눈에 마음을 빼앗기는 타입은 아니에요. 자기 페이스를 지키는 단단한 사람한테
-            천천히 끌립니다. 짧고 강한 끌림보다, 두 번째 만남에서 더 편해지는 사람과 결이 맞아요.
+            선생님은 乙酉(을·유) 일주에 태어나셨습니다. 자평진전(子平眞詮)에서 말하길, 을목 일간은 한눈에 마음을
+            빼앗기는 결이 아닙니다. 자기 페이스를 지키는 단단한 사람에게 천천히 끌리시는 결이 보입니다.
+            짧고 강한 끌림보다, 두 번째 만남에서 더 편해지는 사람과 결이 맞습니다.
           </p>
           <div className="text-center mt-4">
-            <Link href="/input" className="text-xs text-wine underline">결과지 1축 무료로 풀어보기</Link>
+            <Link href="/input" className="text-xs text-wine underline">결과지 1축 무료로 받기</Link>
           </div>
         </div>
       </section>
 
-      {/* 가격 3티어 */}
+      {/* 가격 3티어 — v4 출력·상담 통합 */}
       <section>
         <h2 className="serif text-lg font-bold text-wine mb-4 text-center">선택지 셋</h2>
         <div className="space-y-2">
-          <PricingRow tier="Light" price="4,900" desc="오늘의 이성운 · 결과지 1축" />
-          <PricingRow tier="Standard" price="12,900" desc="3개월 인연 흐름 · 결과지 3축 + 카톡 알림" recommended />
-          <PricingRow tier="Premium" price="24,900" desc="1년 인연 캘린더 + 5축 완전공개 + 부적 키링 (200개 한정)" />
+          <PricingRow tier="Light" price="4,900" desc="1축 결과지 + A4 PDF 다운로드(자가인쇄)" />
+          <PricingRow tier="Standard" price="12,900" desc="3축 결과지 + A4 PDF + 인쇄봉투 배송(별도) + 카톡 알림 90일" recommended />
+          <PricingRow tier="Premium" price="24,900" desc="5축 + 1년 캘린더 + 30분 전화상담 + 자운 원장 인장 키링(200개 한정)" />
         </div>
       </section>
 
@@ -92,9 +114,10 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
         <h2 className="serif text-lg font-bold text-wine mb-4">자주 묻는 질문</h2>
         <div className="space-y-3 text-sm">
           {[
-            ["환불은 되나요?", "결과지 발급 클릭 전까지는 7일 이내 100% 환불 가능합니다. 발급 후에도 만족도 ★★ 이하 평가 시 50% 환불 안내를 받으실 수 있습니다."],
-            ["사주를 정말 믿어도 되나요?", "팔자고는 \"오락·자기성찰·정서지지\"를 위한 서비스입니다. 결혼·이혼 같은 큰 결정의 근거가 아니라, 곁에 있어주는 한 줄로 활용해 주세요."],
-            ["남성도 결제 가능한가요?", "현재는 미시녀(여성 페르소나) 전용으로 톤이 최적화되어 있습니다. 향후 결·HOME(부동산), 결·DAY(일반) 자회 브랜드에서 확대 예정."]
+            ["환불은 가능한가요?", "결과지 발급 클릭 전까지는 7일 이내 100% 환불이 가능합니다. 발급 후에도 만족도 ★★ 이하 평가 시 50% 환불 안내를 받으실 수 있습니다."],
+            ["사주를 믿어도 되는지요?", "팔자고는 오락·자기성찰·정서지지를 위한 콘텐츠 서비스입니다. 결혼·이혼 같은 큰 결정의 근거가 아니라, 결의 방향을 짚어주는 한 줄로 참고해 주시지요."],
+            ["자운 원장은 어떤 분이신지요?", "동국대학교 불교학과 학사 졸업, 조계종 출가 약 십여 년 후 환속하셨습니다. 현재 철학관 원장 겸 명리상담 전문이며, 자평진전·적천수·궁통보감을 중심으로 사주명리를 보십니다."],
+            ["당근에서 6,000원에 보는데 왜 더 비싼가요?", "당근 평균은 텍스트 3질문 회신 또는 짧은 통화입니다. 팔자고 Standard는 (1) AI + 자운 원장 톤의 3축 결과지(약 2,500자), (2) A4 PDF 인쇄 결과지 봉투 배송, (3) 90일 카톡 알림이 포함됩니다."]
           ].map(([q, a]) => (
             <details key={q} className="rounded-xl bg-white/70 p-4 border border-hanji-deep">
               <summary className="serif font-bold cursor-pointer">{q}</summary>
@@ -110,7 +133,7 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
           href="/input"
           className="inline-block wine-grad text-white font-medium px-10 py-5 rounded-full shadow-xl shadow-wine/30"
         >
-          지금 한 줄 받으러 가기 →
+          지금 결의 방향 받기 →
         </Link>
       </section>
     </div>

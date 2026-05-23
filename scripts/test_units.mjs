@@ -47,12 +47,11 @@ const k3 = cacheKey({ saju: sa, tier: "Premium",  characterId: "unni", userKeywo
 ok("동일 입력 → 동일 키", k1 === k2);
 ok("티어 차이 → 키 차이", k1 !== k3);
 
-console.log("\n[T5] persona — 티어별 캐릭터·연령군");
-ok("Light → unni", primaryCharacter("Light") === "unni");
-ok("Premium → unni", primaryCharacter("Premium") === "unni");
-ok("Premium 캐릭터 3인", charactersForTier("Premium").length === 3);
-ok("Standard 캐릭터 2인", charactersForTier("Standard").length === 2);
-ok("Light 캐릭터 1인", charactersForTier("Light").length === 1);
+console.log("\n[T5] persona — 자운 원장 단일 IP (v4 2026-05-23 박무진 결정)");
+ok("Light → jaun", primaryCharacter("Light") === "jaun");
+ok("Standard → jaun", primaryCharacter("Standard") === "jaun");
+ok("Premium → jaun", primaryCharacter("Premium") === "jaun");
+ok("모든 티어 단일 캐릭터", charactersForTier("Light").length === 1 && charactersForTier("Standard").length === 1 && charactersForTier("Premium").length === 1);
 ok("1987 → 30s_late", snapshotFromBirth(1987).ageGroup === "30s_late");
 
 console.log("\n[T6] PRICES — 발주서 일치");
