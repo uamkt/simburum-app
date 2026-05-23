@@ -102,6 +102,21 @@ const styles = StyleSheet.create({
   safetyTitle: { fontSize: 10, fontWeight: 700, color: COLOR.jaun, marginBottom: 4 },
   safetyText: { fontSize: 8, color: COLOR.inkSoft, lineHeight: 1.5 },
 
+  // 발급 마무리 페이지 (v4.1 §4 권장 — 모든 티어 마지막 페이지 권위 강화)
+  issuanceWrap: { flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 40 },
+  issuanceTitle: { fontSize: 16, color: COLOR.jaun, letterSpacing: 4, marginBottom: 24, fontWeight: 700 },
+  issuanceSealBig: { width: 80, height: 80, borderWidth: 2.5, borderColor: COLOR.jaun, borderRadius: 40, alignItems: "center", justifyContent: "center", transform: "rotate(6deg)", backgroundColor: "#F1E8F540" },
+  issuanceSealBigText: { fontSize: 22, color: COLOR.jaun, fontWeight: 700 },
+  issuanceSign: { marginTop: 32, alignItems: "center" },
+  issuanceSignBox: { width: 240, height: 80, borderBottom: `1px solid ${COLOR.gold}`, alignItems: "center", justifyContent: "flex-end", paddingBottom: 6 },
+  issuanceSignPlaceholder: { fontSize: 9, color: COLOR.inkMuted, fontStyle: "italic" },
+  issuanceSignLabel: { fontSize: 10, color: COLOR.ink, marginTop: 8, letterSpacing: 2 },
+  issuanceIssuer: { fontSize: 14, fontWeight: 700, color: COLOR.jaun, marginTop: 24, letterSpacing: 3 },
+  issuanceBackground: { fontSize: 10, color: COLOR.inkSoft, marginTop: 6 },
+  issuanceLegal: { marginTop: 36, padding: 14, borderTop: `1px solid ${COLOR.hanjiLine}`, borderBottom: `1px solid ${COLOR.hanjiLine}`, width: "85%" },
+  issuanceLegalTitle: { fontSize: 9, fontWeight: 700, color: COLOR.jaun, marginBottom: 6, letterSpacing: 2 },
+  issuanceLegalText: { fontSize: 8, color: COLOR.inkSoft, lineHeight: 1.6 },
+
   // 푸터
   footer: { position: "absolute", bottom: 24, left: 50, right: 50, flexDirection: "row", justifyContent: "space-between", fontSize: 7, color: COLOR.inkMuted },
   footerSeal: { fontSize: 8, color: COLOR.jaun, fontWeight: 700, letterSpacing: 1 }
@@ -268,6 +283,50 @@ export function PaljagoResultPDF({ order }: { order: OrderRecord }) {
           <PageFooter orderId={order.orderId} />
         </Page>
       )}
+
+      {/* ───── 최종: 발급 마무리 페이지 (v4.1 §4 — 모든 티어 공통 권위 페이지) ───── */}
+      <Page size="A4" style={styles.page}>
+        <View style={styles.pageHeader}>
+          <Text style={styles.pageHeaderBrand}>팔자고 · 八字考</Text>
+          <Text style={styles.pageHeaderInfo}>{order.tier} · {issuedDate}</Text>
+        </View>
+
+        <View style={styles.issuanceWrap}>
+          <Text style={styles.issuanceTitle}>발 급 마 무 리</Text>
+
+          {/* 큰 인장 80×80 */}
+          <View style={styles.issuanceSealBig}>
+            <Text style={styles.issuanceSealBigText}>紫雲</Text>
+          </View>
+
+          {/* 친필 사인 자리 */}
+          <View style={styles.issuanceSign}>
+            <View style={styles.issuanceSignBox}>
+              <Text style={styles.issuanceSignPlaceholder}>자운 원장 친필 인장 자리</Text>
+            </View>
+            <Text style={styles.issuanceSignLabel}>발 급 자 (印)</Text>
+          </View>
+
+          {/* 발급자명 */}
+          <Text style={styles.issuanceIssuer}>자운 원장 (紫雲)</Text>
+          <Text style={styles.issuanceBackground}>동국대학교 불교학과 · 환속 후 명리상담 전문</Text>
+
+          {/* 법무 푸터 강화 */}
+          <View style={styles.issuanceLegal}>
+            <Text style={styles.issuanceLegalTitle}>법 무 안 내</Text>
+            <Text style={styles.issuanceLegalText}>
+              본 결과지는 사주명리상담을 통한 오락·자기성찰·정서지지 목적의 디지털 콘텐츠입니다.
+              의학·법률·결혼·이혼에 관한 단정적 진단을 포함하지 않으며, 결과는 참고용입니다.
+              {"\n"}
+              발급 후 7일 이내 결과지 발급 클릭 전 100% 환불, 만족도 3.5점 미만 시 자동 50% 환불 안내가 제공됩니다.
+              {"\n"}
+              마음이 많이 힘드실 때는 1393 자살예방상담전화(24시간 무료)로 전화해 주시기 바랍니다.
+            </Text>
+          </View>
+        </View>
+
+        <PageFooter orderId={order.orderId} />
+      </Page>
     </Document>
   );
 }

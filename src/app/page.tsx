@@ -23,22 +23,39 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
         <div className="serif text-6xl font-bold text-wine leading-none tracking-tight">팔자고</div>
         <div className="text-[10px] tracking-[0.3em] text-ink-muted mt-1">PAL-JA-GO · 八字考</div>
         <p className="serif text-sm text-wine mt-6 leading-relaxed">{hook.copy}</p>
+
+        {/* v4.1 §6.2 — 시그니처 직접 인용을 메인 헤드로 */}
         <h1 className="serif text-2xl font-bold text-ink mt-3 leading-snug">
-          이번엔 진짜<br/>마지막 사랑일까.<br/>
-          <span className="text-wine">사주가 답합니다.</span>
+          &ldquo;단정하지 않습니다.<br/>
+          <span className="text-wine">결의 방향만 보여드립니다.&rdquo;</span>
         </h1>
-        <p className="serif italic text-sm text-ink-soft mt-4 leading-relaxed">
-          &ldquo;단정하지 않습니다.<br/>결의 방향만 보여드립니다.&rdquo;
+        <p className="serif text-sm text-ink-soft mt-3 leading-relaxed">
+          동국대 불교학과 출신 자운 원장이 직접 짚어드립니다
         </p>
-        <p className="text-[11px] text-ink-muted mt-2">— 자운 원장 (紫雲)</p>
+        <p className="serif italic text-xs text-ink-muted mt-2 leading-relaxed">
+          이번엔 진짜 마지막 사랑일까. 사주가 답합니다.
+        </p>
+
         <Link
           href="/input"
           className="inline-block mt-8 wine-grad text-white font-medium px-8 py-4 rounded-full shadow-lg shadow-wine/20"
           data-hook={`hook${hook.idx + 1}`}
         >
-          결의 방향 받기 →
+          결의 방향, 자운 원장이 짚어드립니다 →
         </Link>
         <p className="text-[11px] text-ink-muted mt-4">2분 입력 · 결과지 1장 무료 미리보기</p>
+
+        {/* v4.1 §6.2 — 서비스 3줄 캡슐 */}
+        <div className="mt-6 flex justify-center gap-2 text-[11px] flex-wrap">
+          <span className="px-3 py-1 rounded-full bg-hanji-soft border border-gold/40 text-ink-soft">사주명리상담</span>
+          <span className="px-3 py-1 rounded-full bg-hanji-soft border border-gold/40 text-ink-soft">A4 인장 결과지</span>
+          <span className="px-3 py-1 rounded-full bg-hanji-soft border border-gold/40 text-ink-soft">30분 전화상담</span>
+        </div>
+
+        {/* v4.1 §6.2 — 보장 문구 */}
+        <p className="text-[11px] text-wine mt-4 font-medium">
+          만족도 3.5점 미만 자동 환불 — 자운 원장 약속
+        </p>
       </section>
 
       {/* 공감 — 페르소나 직격 */}
@@ -86,7 +103,7 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
       <section>
         <h2 className="serif text-lg font-bold text-wine mb-4 text-center">결과지 미리보기</h2>
         <div className="cert-paper rounded-2xl p-5 relative">
-          <div className="text-[10px] tracking-[0.3em] text-gold-deep text-center">★ 팔자고 · 결말 한 줄 ★</div>
+          <div className="text-[10px] tracking-[0.3em] text-gold-deep text-center">★ 팔자고 · 八字考 · 명리상담 결과지 ★</div>
           <h3 className="serif text-lg font-bold text-center mt-2 text-ink">끌리는 이성 패턴</h3>
           <p className="text-sm text-ink-soft leading-relaxed mt-3 blur-lock">
             선생님은 乙酉(을·유) 일주에 태어나셨습니다. 자평진전(子平眞詮)에서 말하길, 을목 일간은 한눈에 마음을

@@ -29,8 +29,11 @@ export default async function ResultPage({ params }: { params: { id: string } })
              style={{ borderColor: char.color.primary, color: char.color.primary }}>
           紫雲
         </div>
-        <div className="text-[10px] tracking-[0.3em] text-gold-deep text-center">★ 팔자고 · 결말 한 줄 ★</div>
+        <div className="text-[10px] tracking-[0.3em] text-gold-deep text-center">★ 팔자고 · 八字考 · 명리상담 결과지 ★</div>
         <h1 className="serif text-2xl font-bold text-ink text-center mt-2 leading-snug">{i.headline}</h1>
+        <div className="text-[10px] text-ink-muted text-center mt-2 leading-relaxed">
+          발급: 자운 원장(紫雲) · 동국대 불교학과 · 환속 후 명리상담
+        </div>
 
         {/* 사주 8자 */}
         <div className="grid grid-cols-4 gap-2 mt-6 text-center">
@@ -142,7 +145,7 @@ export default async function ResultPage({ params }: { params: { id: string } })
             className="block text-center text-sm wine-grad text-white font-medium py-3 rounded-xl"
             data-test="download-pdf"
           >
-            A4 PDF 다운로드 →
+            자운 원장 인장 결과지 (A4 PDF) 받기 →
           </a>
           <a
             href={`/result/${order.orderId}/print`}
@@ -150,7 +153,7 @@ export default async function ResultPage({ params }: { params: { id: string } })
             rel="noopener"
             className="block text-center text-xs text-wine border border-wine rounded-xl py-2"
           >
-            인쇄 페이지 열기 (⌘P로 직접 저장)
+            직접 인쇄 / 모바일 캡쳐
           </a>
         </div>
       </section>
