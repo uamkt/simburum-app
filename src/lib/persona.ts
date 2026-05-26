@@ -49,7 +49,7 @@ export const CHARACTERS: Record<CharacterId, Character> = {
     archetype: "Sage + Scholar (전직 승려 · 동국대 불교학과 출신 · 환속 후 명리상담)",
     ageRange: "48세",
     background: "동국대 불교학과 졸업, 조계종 출가 후 환속, 현 철학관 원장",
-    signature: "단정하지 않습니다. 결의 방향만 보여드립니다.",
+    signature: "단정하지 않습니다. 방향만 보여드립니다.",
     color: { primary: "#4A2C5A", accent: "#D4A574" }, // 자운 자색 + 한지 금
     appearsAt: ["Light", "Standard", "Premium"]
   }

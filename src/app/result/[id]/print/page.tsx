@@ -27,7 +27,7 @@ export default async function PrintPage({ params }: { params: { id: string } }) 
       <section className="print-cover print-page">
         <div className="cover-brand">八字考 · PAL-JA-GO</div>
         <h1 className="cover-title">팔자고 명리상담 결과지</h1>
-        <p className="cover-sub">&ldquo;단정하지 않습니다. 결의 방향만 보여드립니다.&rdquo;</p>
+        <p className="cover-sub">&ldquo;단정하지 않습니다. 방향만 보여드립니다.&rdquo;</p>
         <h2 className="cover-headline">{i.headline}</h2>
         <div className="cover-info-box">
           <div><span>발 급 번 호</span><b>{order.orderId}</b></div>

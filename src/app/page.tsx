@@ -27,7 +27,7 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
         {/* v4.1 §6.2 — 시그니처 직접 인용을 메인 헤드로 */}
         <h1 className="serif text-2xl font-bold text-ink mt-3 leading-snug">
           &ldquo;단정하지 않습니다.<br/>
-          <span className="text-wine">결의 방향만 보여드립니다.&rdquo;</span>
+          <span className="text-wine">방향만 보여드립니다.&rdquo;</span>
         </h1>
         <p className="serif text-sm text-ink-soft mt-3 leading-relaxed">
           동국대 불교학과 출신 자운 원장이 직접 짚어드립니다
@@ -42,7 +42,7 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
           className="inline-block mt-8 wine-grad text-white font-medium px-8 py-4 rounded-full shadow-lg shadow-wine/20"
           data-hook={`hook${hook.idx + 1}`}
         >
-          결의 방향, 자운 원장이 짚어드립니다 →
+          자운 원장이 방향을 짚어드립니다 →
         </Link>
         <p className="text-[11px] text-ink-muted mt-4">2분 입력 · 결과지 1장 무료 미리보기</p>
 
@@ -79,16 +79,16 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
           <p>동국대학교 불교학과 학사 졸업. 조계종 출가 약 십여 년 후 환속(還俗).</p>
           <p>현 철학관 원장 겸 명리상담 전문. 자평진전(子平眞詮)·적천수(滴天髓)·궁통보감(窮通寶鑑) 연구.</p>
           {/* ★ 2026-05-26 italic 제거 — 자운 인장 톤(정적·차분) 적합 + tracking-wide 운치. */}
-          <p className="serif text-wine pt-2 tracking-wide">&ldquo;단정하지 않습니다. 결의 방향만 보여드립니다.&rdquo;</p>
+          <p className="serif text-wine pt-2 tracking-wide">&ldquo;단정하지 않습니다. 방향만 보여드립니다.&rdquo;</p>
         </div>
       </section>
 
       {/* 차별점 4가지 (v4 — 4채널 통합) */}
       <section>
-        <h2 className="serif text-lg font-bold text-wine mb-4 text-center">팔자고의 결</h2>
+        <h2 className="serif text-lg font-bold text-wine mb-4 text-center">팔자고가 짚는 길</h2>
         <div className="space-y-3">
           {[
-            ["자운 원장이 직접 짚어드립니다", "동국대 불교학과 출신 + 조계종 환속 + 명리상담 전문. 단정 회피, 결의 방향만."],
+            ["자운 원장이 직접 짚어드립니다", "동국대 불교학과 출신 + 조계종 환속 + 명리상담 전문. 단정 회피, 방향만."],
             ["사주 5축 결과지", "끌리는 이성 패턴 · 현재 인연 · 새 인연 시기 · 자존감 회복 · '이번엔 다를 수 있습니다'."],
             ["A4 PDF 인장 결과지", "자운 원장 인장(印章)이 찍힌 A4 결과지. 디지털 다운로드 + 인쇄 봉투 배송 옵션."],
             ["30분 전화상담 (Premium)", "결과지 5축 중 가장 궁금한 1~2축을 자운 원장이 직접 30분 통화로 심층 해설."]
@@ -109,8 +109,8 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
           <h3 className="serif text-lg font-bold text-center mt-2 text-ink">끌리는 이성 패턴</h3>
           <p className="text-sm text-ink-soft leading-relaxed mt-3 blur-lock">
             선생님은 乙酉(을·유) 일주에 태어나셨습니다. 자평진전(子平眞詮)에서 말하길, 을목 일간은 한눈에 마음을
-            빼앗기는 결이 아닙니다. 자기 페이스를 지키는 단단한 사람에게 천천히 끌리시는 결이 보입니다.
-            짧고 강한 끌림보다, 두 번째 만남에서 더 편해지는 사람과 결이 맞습니다.
+            빼앗기는 성정이 아닙니다. 자기 페이스를 지키는 단단한 사람에게 천천히 끌리시는 흐름이 보입니다.
+            짧고 강한 끌림보다, 두 번째 만남에서 더 편해지는 사람과 잘 맞으십니다.
           </p>
           <div className="text-center mt-4">
             <Link href="/input" className="text-xs text-wine underline">결과지 1축 무료로 받기</Link>
@@ -134,7 +134,7 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
         <div className="space-y-3 text-sm">
           {[
             ["환불은 가능한가요?", "결과지 발급 클릭 전까지는 7일 이내 100% 환불이 가능합니다. 발급 후에도 만족도 ★★ 이하 평가 시 50% 환불 안내를 받으실 수 있습니다."],
-            ["사주를 믿어도 되는지요?", "팔자고는 오락·자기성찰·정서지지를 위한 콘텐츠 서비스입니다. 결혼·이혼 같은 큰 결정의 근거가 아니라, 결의 방향을 짚어주는 한 줄로 참고해 주시지요."],
+            ["사주를 믿어도 되는지요?", "팔자고는 오락·자기성찰·정서지지를 위한 콘텐츠 서비스입니다. 결혼·이혼 같은 큰 결정의 근거가 아니라, 방향을 짚어주는 한 줄로 참고해 주시지요."],
             ["자운 원장은 어떤 분이신지요?", "동국대학교 불교학과 학사 졸업, 조계종 출가 약 십여 년 후 환속하셨습니다. 현재 철학관 원장 겸 명리상담 전문이며, 자평진전·적천수·궁통보감을 중심으로 사주명리를 보십니다."],
             ["당근에서 6,000원에 보는데 왜 더 비싼가요?", "당근 평균은 텍스트 3질문 회신 또는 짧은 통화입니다. 팔자고 Standard는 (1) AI + 자운 원장 톤의 3축 결과지(약 2,500자), (2) A4 PDF 인쇄 결과지 봉투 배송, (3) 90일 카톡 알림이 포함됩니다."]
           ].map(([q, a]) => (
@@ -152,7 +152,7 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
           href="/input"
           className="inline-block wine-grad text-white font-medium px-10 py-5 rounded-full shadow-xl shadow-wine/30"
         >
-          지금 결의 방향 받기 →
+          지금 방향 받기 →
         </Link>
       </section>
     </div>

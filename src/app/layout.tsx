@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-// ★ 2026-05-26 v3 자운판 톤 일관성 정정 — LOCKED §10 자운 IP 침범 룰 위반 정리.
-// 변경: "이부망천 미시녀" "팔자고치는 이성운세" "미시녀 언니의 옆자리" 전수 제거 → 자운 인장 톤 통일.
+// ★ 2026-05-26 v4 "결" 과다 반복 정리 — 사장님 지적 정정. "결의 방향" → "방향" (자운 IP 톤 최적합).
+// 시그너처 LOCKED v2: "단정하지 않습니다. 방향만 보여드립니다." (A안 — 단순 제거 + 정직).
 export const metadata: Metadata = {
   title: "팔자고 — 자운 원장의 사주명리 결과지",
-  description: "단정하지 않습니다. 결의 방향만 보여드립니다. 동국대 불교학과 출신 자운(紫雲) 원장이 사주 8자로 짚어드리는 5축 결의 방향 결과지.",
+  description: "단정하지 않습니다. 방향만 보여드립니다. 동국대 불교학과 출신 자운(紫雲) 원장이 사주 8자로 짚어드리는 5축 결과지.",
   metadataBase: new URL("https://paljago.co.kr"),
   openGraph: {
-    title: "팔자고 — 자운(紫雲) 원장의 결의 방향",
-    description: "단정하지 않습니다. 결의 방향만 보여드립니다.",
-    images: [{ url: "/og", width: 1200, height: 630, alt: "팔자고 — 자운 원장의 결의 방향" }],
+    title: "팔자고 — 자운(紫雲) 원장이 짚는 방향",
+    description: "단정하지 않습니다. 방향만 보여드립니다.",
+    images: [{ url: "/og", width: 1200, height: 630, alt: "팔자고 — 자운 원장이 짚는 방향" }],
     locale: "ko_KR",
     type: "website"
   },
