@@ -48,7 +48,7 @@ export const HOOKS: Hook[] = [
   { id: "hook17", category: "negative",  copy: '"답을 보낼지 말지 30분째 고민하셨다면, 사주가 빠릅니다"' },
 
   // ── 사회증명 (social_proof) ──
-  { id: "hook4",  category: "social_proof", copy: '"3,247명이 본 \'이부망천 사주\' — 자운 원장 분석"' },
+  { id: "hook4",  category: "social_proof", copy: '"3,247분이 받아 가신 \'결의 방향\' — 자운 원장 친필 풀이"' },
   { id: "hook18", category: "social_proof", copy: '"돌싱 1년차 89%가 6월의 결을 가장 또렷이 느끼셨습니다"' },
   { id: "hook19", category: "social_proof", copy: '"만족도 4.6점 — \'단정하지 않으셔서 좋았습니다\'"' },
   { id: "hook20", category: "social_proof", copy: '"30대 후반 다섯 분 중 네 분이 결과지를 캡쳐해 가셨습니다"' },

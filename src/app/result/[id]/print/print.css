@@ -46,7 +46,8 @@
 .print-cover { text-align: center; padding-top: 60mm; }
 .cover-brand { font-size: 12pt; color: var(--jaun); letter-spacing: 4px; margin-bottom: 12px; }
 .cover-title { font-size: 32pt; color: var(--jaun); font-weight: 700; margin: 0 0 16px; }
-.cover-sub { font-size: 12pt; color: var(--ink-soft); font-style: italic; margin-bottom: 40px; }
+/* ★ 2026-05-26 italic 제거 — 자운 인장 톤(정적·차분) 적합 + letter-spacing 운치 */
+.cover-sub { font-size: 12pt; color: var(--ink-soft); letter-spacing: 1.5px; margin-bottom: 40px; }
 .cover-headline { font-size: 18pt; color: var(--ink); font-weight: 700; margin: 0 40px 40px; line-height: 1.5; }
 .cover-info-box {
   border-top: 1px solid var(--gold);
@@ -59,7 +60,8 @@
 .cover-info-box > div { display: flex; justify-content: space-between; padding: 4px 0; font-size: 10pt; }
 .cover-info-box span { color: var(--ink-muted); letter-spacing: 2px; }
 .cover-info-box b { color: var(--ink); }
-.cover-issuer { font-size: 11pt; color: var(--jaun); font-style: italic; margin-top: 32px; letter-spacing: 2px; }
+/* ★ 2026-05-26 italic 제거 — 자운 인장 톤(정적·차분) 유지 + 기존 letter-spacing 2px 강조 */
+.cover-issuer { font-size: 11pt; color: var(--jaun); margin-top: 32px; letter-spacing: 2px; }
 .cover-seal {
   display: inline-flex;
   align-items: center;

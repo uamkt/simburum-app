@@ -77,7 +77,8 @@ export default async function ResultPage({ params }: { params: { id: string } })
         <div className="flex-1">
           <div className="serif font-bold text-ink">{char.name} {char.title} · {char.hanja}</div>
           <div className="text-[10px] text-ink-muted">{char.background} · {char.ageRange}</div>
-          <p className="serif italic text-sm mt-2 leading-relaxed" style={{ color: char.color.primary }}>&ldquo;{char.signature}&rdquo;</p>
+          {/* ★ 2026-05-26 italic 제거 — 자운 인장 톤(정적·차분) 적합 + tracking-wide 운치. */}
+          <p className="serif text-sm mt-2 leading-relaxed tracking-wide" style={{ color: char.color.primary }}>&ldquo;{char.signature}&rdquo;</p>
         </div>
       </section>
 

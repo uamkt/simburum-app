@@ -105,7 +105,8 @@ export async function GET(req: Request) {
           >
             {headline}
           </div>
-          <div style={{ display: "flex", fontSize: 22, color: "#8A8275", marginTop: 24, fontStyle: "italic" }}>
+          {/* ★ 2026-05-26 italic 제거 — satori NotoSerifKR italic 미지원 학습 + 자운 인장 톤(정적·차분)에 italic 부적합. letterSpacing 1.5px로 운치 강조. */}
+          <div style={{ display: "flex", fontSize: 22, color: "#8A8275", marginTop: 24, letterSpacing: "1.5px" }}>
             &ldquo;{JAUN.sig}&rdquo;
           </div>
           <div style={{ display: "flex", fontSize: 18, color: JAUN.accent, marginTop: 12, letterSpacing: "0.15em" }}>

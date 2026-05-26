@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+// ★ 2026-05-26 v3 자운판 톤 일관성 정정 — LOCKED §10 자운 IP 침범 룰 위반 정리.
+// 변경: "이부망천 미시녀" "팔자고치는 이성운세" "미시녀 언니의 옆자리" 전수 제거 → 자운 인장 톤 통일.
 export const metadata: Metadata = {
-  title: "팔자고 — 이부망천 미시녀의 팔자고치는 이성운세",
-  description: "미시녀 언니의 옆자리, 그 한 줄 위로. 사주 8자 + AI가 풀어주는 5축 인연 결과지.",
+  title: "팔자고 — 자운 원장의 사주명리 결과지",
+  description: "단정하지 않습니다. 결의 방향만 보여드립니다. 동국대 불교학과 출신 자운(紫雲) 원장이 사주 8자로 짚어드리는 5축 결의 방향 결과지.",
   metadataBase: new URL("https://paljago.co.kr"),
   openGraph: {
-    title: "팔자고 — 미시녀 언니의 옆자리, 그 한 줄 위로",
-    description: "이번엔 진짜 마지막 사랑일까. 사주가 답합니다.",
-    images: [{ url: "/og", width: 1200, height: 630, alt: "팔자고 — 미시녀 언니의 옆자리" }],
+    title: "팔자고 — 자운(紫雲) 원장의 결의 방향",
+    description: "단정하지 않습니다. 결의 방향만 보여드립니다.",
+    images: [{ url: "/og", width: 1200, height: 630, alt: "팔자고 — 자운 원장의 결의 방향" }],
     locale: "ko_KR",
     type: "website"
   },

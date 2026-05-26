@@ -109,7 +109,8 @@ const styles = StyleSheet.create({
   issuanceSealBigText: { fontSize: 22, color: COLOR.jaun, fontWeight: 700 },
   issuanceSign: { marginTop: 32, alignItems: "center" },
   issuanceSignBox: { width: 240, height: 80, borderBottom: `1px solid ${COLOR.gold}`, alignItems: "center", justifyContent: "flex-end", paddingBottom: 6 },
-  issuanceSignPlaceholder: { fontSize: 9, color: COLOR.inkMuted, fontStyle: "italic" },
+  // ★ 2026-05-26 italic 제거 — NotoSerifKR italic 미지원 (테무진 라운드 4 학습 사전 차단). letterSpacing 1로 미세 강조.
+  issuanceSignPlaceholder: { fontSize: 9, color: COLOR.inkMuted, letterSpacing: 1 },
   issuanceSignLabel: { fontSize: 10, color: COLOR.ink, marginTop: 8, letterSpacing: 2 },
   issuanceIssuer: { fontSize: 14, fontWeight: 700, color: COLOR.jaun, marginTop: 24, letterSpacing: 3 },
   issuanceBackground: { fontSize: 10, color: COLOR.inkSoft, marginTop: 6 },

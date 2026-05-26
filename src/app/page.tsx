@@ -32,7 +32,8 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
         <p className="serif text-sm text-ink-soft mt-3 leading-relaxed">
           동국대 불교학과 출신 자운 원장이 직접 짚어드립니다
         </p>
-        <p className="serif italic text-xs text-ink-muted mt-2 leading-relaxed">
+        {/* ★ 2026-05-26 italic 제거 — 자운 IP 톤(정적·차분, 전직 승려)에 부적합. letterSpacing wide로 운치 강조. */}
+        <p className="serif text-xs text-ink-muted mt-2 leading-relaxed tracking-wide">
           이번엔 진짜 마지막 사랑일까. 사주가 답합니다.
         </p>
 
@@ -77,7 +78,8 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
         <div className="text-xs text-ink-soft leading-relaxed space-y-2">
           <p>동국대학교 불교학과 학사 졸업. 조계종 출가 약 십여 년 후 환속(還俗).</p>
           <p>현 철학관 원장 겸 명리상담 전문. 자평진전(子平眞詮)·적천수(滴天髓)·궁통보감(窮通寶鑑) 연구.</p>
-          <p className="serif italic text-wine pt-2">&ldquo;단정하지 않습니다. 결의 방향만 보여드립니다.&rdquo;</p>
+          {/* ★ 2026-05-26 italic 제거 — 자운 인장 톤(정적·차분) 적합 + tracking-wide 운치. */}
+          <p className="serif text-wine pt-2 tracking-wide">&ldquo;단정하지 않습니다. 결의 방향만 보여드립니다.&rdquo;</p>
         </div>
       </section>
 
