@@ -62,6 +62,29 @@
 .cover-info-box b { color: var(--ink); }
 /* ★ 2026-05-26 italic 제거 — 자운 인장 톤(정적·차분) 유지 + 기존 letter-spacing 2px 강조 */
 .cover-issuer { font-size: 11pt; color: var(--jaun); margin-top: 32px; letter-spacing: 2px; }
+/* J-8 정통 IP 출처 박스 (2026-05-27) — 학자형 IP 권위 신호 */
+.cover-sources {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 8px 16px;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  font-size: 9pt;
+  color: var(--ink-soft);
+  letter-spacing: 1.5px;
+  background: rgba(255, 255, 255, 0.4);
+}
+/* J-5 AI 표기 (2026-05-27) — 정직 톤 + 자운 직접 검수 메시지 */
+.cover-ai-note {
+  margin-top: 12px;
+  font-size: 8pt;
+  color: var(--ink-muted);
+  letter-spacing: 0.5px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
 .cover-seal {
   display: inline-flex;
   align-items: center;

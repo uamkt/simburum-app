@@ -27,7 +27,7 @@ export default async function PrintPage({ params }: { params: { id: string } }) 
       <section className="print-cover print-page">
         <div className="cover-brand">八字考 · PAL-JA-GO</div>
         <h1 className="cover-title">팔자고 명리상담 결과지</h1>
-        <p className="cover-sub">&ldquo;단정하지 않습니다. 방향만 보여드립니다.&rdquo;</p>
+        <p className="cover-sub">&ldquo;환속한 승려의 시선으로 사주를 봅니다.&rdquo;</p>
         <h2 className="cover-headline">{i.headline}</h2>
         <div className="cover-info-box">
           <div><span>발 급 번 호</span><b>{order.orderId}</b></div>
@@ -36,6 +36,10 @@ export default async function PrintPage({ params }: { params: { id: string } }) 
           <div><span>발 급 자</span><b>자운 원장 (紫雲)</b></div>
         </div>
         <p className="cover-issuer">자운(紫雲) — 동국대 불교학과 · 환속 후 명리상담</p>
+        {/* J-8 정통 IP 출처 박스 (2026-05-27) */}
+        <p className="cover-sources">IP 출처: 자평진전(子平眞詮) · 적천수(滴天髓) · 궁통보감(窮通寶鑑) — 한국 사주명리 정통 3대 고전</p>
+        {/* J-5 AI 표기 (2026-05-27) */}
+        <p className="cover-ai-note">본 결과지는 자운 원장의 자평진전 분석 모델을 AI 도구로 정리한 것이며, 최종 풀이는 자운 원장이 직접 검수합니다.</p>
         <div className="cover-seal">紫雲</div>
       </section>
 

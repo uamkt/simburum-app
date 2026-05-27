@@ -16,6 +16,8 @@ export interface SajuInterpretation {
   attractionCode: string;
   axes: Record<string, any>;
   calendar12: Array<{ month: string; keyword: string; comment: string }> | null;
+  // J-9 Standard 6개월 미니 캘린더 (2026-05-27)
+  calendar6?: Array<{ month: string; flow: string }> | null;
   selfHarmSignal: boolean;
 }
 

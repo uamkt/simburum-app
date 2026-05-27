@@ -58,6 +58,10 @@ const styles = StyleSheet.create({
   coverInfoLabel: { fontSize: 9, color: COLOR.inkMuted, letterSpacing: 2 },
   coverInfoValue: { fontSize: 10, color: COLOR.ink, fontWeight: 700 },
   coverIssuer: { fontSize: 11, color: COLOR.jaun, marginTop: 36, letterSpacing: 2, fontWeight: 400 },
+  // J-8 정통 IP 출처 박스 (2026-05-27)
+  coverSources: { fontSize: 9, color: COLOR.inkSoft, marginTop: 14, letterSpacing: 1.5, paddingHorizontal: 16, paddingVertical: 8, borderWidth: 1, borderColor: COLOR.gold, borderRadius: 4, textAlign: "center" },
+  // J-5 AI 표기 (2026-05-27)
+  coverAiNote: { fontSize: 8, color: COLOR.inkMuted, marginTop: 10, paddingHorizontal: 40, lineHeight: 1.5, textAlign: "center" },
   coverSeal: { marginTop: 16, width: 60, height: 60, borderWidth: 2, borderColor: COLOR.jaun, borderRadius: 30, alignItems: "center", justifyContent: "center", transform: "rotate(6deg)" },
   coverSealText: { fontSize: 16, color: COLOR.jaun, fontWeight: 700 },
 
@@ -149,7 +153,7 @@ export function PaljagoResultPDF({ order }: { order: OrderRecord }) {
         <View style={styles.coverWrap}>
           <Text style={styles.coverBrandSmall}>八字考 · PAL-JA-GO</Text>
           <Text style={styles.coverTitle}>팔자고 명리상담 결과지</Text>
-          <Text style={styles.coverSub}>&ldquo;단정하지 않습니다. 결의 방향만 보여드립니다.&rdquo;</Text>
+          <Text style={styles.coverSub}>&ldquo;환속한 승려의 시선으로 사주를 봅니다.&rdquo;</Text>
           <Text style={styles.coverHeadline}>{i.headline}</Text>
           <View style={styles.coverInfoBox}>
             <View style={styles.coverInfoRow}><Text style={styles.coverInfoLabel}>발 급 번 호</Text><Text style={styles.coverInfoValue}>{order.orderId}</Text></View>
@@ -158,6 +162,10 @@ export function PaljagoResultPDF({ order }: { order: OrderRecord }) {
             <View style={styles.coverInfoRow}><Text style={styles.coverInfoLabel}>발 급 자</Text><Text style={styles.coverInfoValue}>자운 원장 (紫雲)</Text></View>
           </View>
           <Text style={styles.coverIssuer}>자운(紫雲) — 동국대 불교학과 · 환속 후 명리상담</Text>
+          {/* J-8 정통 IP 출처 박스 (2026-05-27) */}
+          <Text style={styles.coverSources}>IP 출처: 자평진전(子平眞詮) · 적천수(滴天髓) · 궁통보감(窮通寶鑑)</Text>
+          {/* J-5 AI 표기 (2026-05-27) */}
+          <Text style={styles.coverAiNote}>본 결과지는 자운 원장의 자평진전 분석 모델을 AI 도구로 정리한 것이며, 최종 풀이는 자운 원장이 직접 검수합니다.</Text>
           <View style={styles.coverSeal}>
             <Text style={styles.coverSealText}>紫雲</Text>
           </View>

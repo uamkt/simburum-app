@@ -22,7 +22,7 @@ const SIZE = { width: 1200, height: 630 };
 // 자운 원장 — 단일 IP
 const JAUN = {
   name: "자운 원장 · 紫雲",
-  sig: "단정하지 않습니다. 방향만 보여드립니다.",
+  sig: "환속한 승려의 시선으로 사주를 봅니다.",
   border: "#4A2C5A", // 자운 자색
   accent: "#D4A574"  // 한지 금
 } as const;

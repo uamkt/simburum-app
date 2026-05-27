@@ -24,13 +24,17 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
         <div className="text-[10px] tracking-[0.3em] text-ink-muted mt-1">PAL-JA-GO · 八字考</div>
         <p className="serif text-sm text-wine mt-6 leading-relaxed">{hook.copy}</p>
 
-        {/* v4.1 §6.2 — 시그니처 직접 인용을 메인 헤드로 */}
+        {/* v2.1 시그너처 (2026-05-27) — 환속한 승려 IP 직접 명시. 시장 8개 비즈 0건 차별화. */}
         <h1 className="serif text-2xl font-bold text-ink mt-3 leading-snug">
-          &ldquo;단정하지 않습니다.<br/>
-          <span className="text-wine">방향만 보여드립니다.&rdquo;</span>
+          &ldquo;환속한 승려의 시선으로<br/>
+          <span className="text-wine">사주를 봅니다.&rdquo;</span>
         </h1>
         <p className="serif text-sm text-ink-soft mt-3 leading-relaxed">
           동국대 불교학과 출신 자운 원장이 직접 짚어드립니다
+        </p>
+        {/* J-5 AI 표기 (2026-05-27) — 자운 직접 풀이 + AI 도구 보조 투명성 */}
+        <p className="text-[11px] text-ink-muted mt-2 leading-relaxed">
+          자평진전 분석 모델을 AI 도구로 정리하고 자운 원장이 직접 검수합니다.
         </p>
         {/* ★ 2026-05-26 italic 제거 — 자운 IP 톤(정적·차분, 전직 승려)에 부적합. letterSpacing wide로 운치 강조. */}
         <p className="serif text-xs text-ink-muted mt-2 leading-relaxed tracking-wide">
@@ -59,6 +63,17 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
         </p>
       </section>
 
+      {/* J-6 4중 약속 박스 (2026-05-27) — 인트로 신뢰 신호 */}
+      <section className="rounded-2xl bg-hanji-soft/70 p-5 border border-wine/30">
+        <h3 className="serif text-sm font-bold text-wine text-center mb-3 tracking-wide">자운 원장 4중 약속</h3>
+        <ul className="space-y-1.5 text-xs text-ink-soft leading-relaxed">
+          <li className="flex gap-2"><span className="serif text-wine font-bold w-4">玄</span><span>신점·굿·부적이 아닙니다 — 자평진전 정통 명리학</span></li>
+          <li className="flex gap-2"><span className="serif text-wine font-bold w-4">心</span><span>AI 도구 보조 분석 — 자운 원장이 직접 검수합니다</span></li>
+          <li className="flex gap-2"><span className="serif text-wine font-bold w-4">眞</span><span>후기 진정성 — 가짜 후기 0건, 인증 구매자만 게시</span></li>
+          <li className="flex gap-2"><span className="serif text-wine font-bold w-4">還</span><span>환불 24시간 약속 — 만족도 3.5점 미만 자동 환불</span></li>
+        </ul>
+      </section>
+
       {/* 공감 — 페르소나 직격 */}
       <section className="rounded-2xl bg-white/70 p-6 border border-hanji-deep">
         <h2 className="serif text-lg font-bold text-wine mb-4">이런 분께 권합니다</h2>
@@ -79,7 +94,7 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
           <p>동국대학교 불교학과 학사 졸업. 조계종 출가 약 십여 년 후 환속(還俗).</p>
           <p>현 철학관 원장 겸 명리상담 전문. 자평진전(子平眞詮)·적천수(滴天髓)·궁통보감(窮通寶鑑) 연구.</p>
           {/* ★ 2026-05-26 italic 제거 — 자운 인장 톤(정적·차분) 적합 + tracking-wide 운치. */}
-          <p className="serif text-wine pt-2 tracking-wide">&ldquo;단정하지 않습니다. 방향만 보여드립니다.&rdquo;</p>
+          <p className="serif text-wine pt-2 tracking-wide">&ldquo;환속한 승려의 시선으로 사주를 봅니다.&rdquo;</p>
         </div>
       </section>
 

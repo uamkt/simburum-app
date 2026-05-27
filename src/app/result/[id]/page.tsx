@@ -8,6 +8,7 @@ import { getOrder } from "@/lib/db";
 import { CHARACTERS } from "@/lib/persona";
 import { characterImagePath } from "@/lib/character-assets";
 import SatisfactionForm from "@/components/result/SatisfactionForm";
+import UpgradeCard from "@/components/UpgradeCard";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +19,7 @@ export default async function ResultPage({ params }: { params: { id: string } })
   const i = order.interpretation;
   const char = CHARACTERS[order.characterId];
   const calMonths = i.calendar12 || [];
+  const cal6 = i.calendar6 || [];
   const star = (s: string) => s.startsWith("6월") || s.startsWith("12월");
 
   return (
@@ -59,6 +61,10 @@ export default async function ResultPage({ params }: { params: { id: string } })
         <div className="text-[10px] text-ink-muted text-center mt-4 border-t border-dashed border-hanji-deep pt-2">
           No. {order.orderId} · 발행 {new Date(order.issuedAt!).toLocaleDateString("ko-KR")}
         </div>
+        {/* J-5 AI 표기 (2026-05-27) */}
+        <p className="text-[10px] text-ink-muted text-center mt-2 leading-relaxed">
+          본 결과지는 자운 원장의 자평진전 분석 모델을 AI 도구로 정리한 것이며, 최종 풀이는 자운 원장이 직접 검수합니다.
+        </p>
       </header>
 
       {/* 캐릭터 매칭 */}
@@ -136,6 +142,25 @@ export default async function ResultPage({ params }: { params: { id: string } })
           </div>
         </section>
       )}
+
+      {/* J-9 6개월 사주 흐름 미니 캘린더 (Standard 전용, 2026-05-27) */}
+      {cal6.length > 0 && (
+        <section className="rounded-2xl bg-white/80 p-5 border border-hanji-deep">
+          <h2 className="serif text-lg font-bold text-wine mb-1">향후 6개월 사주 흐름</h2>
+          <p className="text-[11px] text-ink-muted mb-3 leading-relaxed">재물·인연·이동 핵심 흐름 (Standard)</p>
+          <div className="grid grid-cols-2 gap-2">
+            {cal6.map((m, idx) => (
+              <div key={idx} className={`rounded-lg p-2 text-xs ${star(m.month) ? "bg-wine/10 border border-wine/30" : "bg-hanji-soft"}`}>
+                <div className="font-bold text-wine">{m.month}{star(m.month) && " ★"}</div>
+                <div className="text-ink-soft text-[10px] mt-1 leading-snug">{m.flow}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* J-12 업그레이드 카드 (Light·Standard만, 2026-05-27) */}
+      <UpgradeCard currentTier={order.tier} />
 
       {/* A4 PDF 다운로드 + 인쇄 보기 (v4 §5) */}
       <section className="rounded-2xl bg-hanji-soft p-4 border border-hanji-deep">
