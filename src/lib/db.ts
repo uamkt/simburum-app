@@ -91,8 +91,15 @@ export async function getReview(reviewId: string): Promise<ReviewRecord | null> 
 }
 
 export async function listPublishedReviews(limit = 50): Promise<ReviewRecord[]> {
-  const ids = (await kv.lrange<string>(`reviews:published`, 0, limit - 1)) || [];
-  if (!ids.length) return [];
-  const reviews = await Promise.all(ids.map(id => getReview(id)));
-  return reviews.filter((r): r is ReviewRecord => r !== null);
+  // dev/preview 환경에서 KV 미설정 시 빈 배열로 graceful fallback
+  // (production Vercel에서는 실제 KV 연결되어 정상 조회)
+  try {
+    const ids = (await kv.lrange<string>(`reviews:published`, 0, limit - 1)) || [];
+    if (!ids.length) return [];
+    const reviews = await Promise.all(ids.map(id => getReview(id).catch(() => null)));
+    return reviews.filter((r): r is ReviewRecord => r !== null);
+  } catch (err) {
+    console.warn("[reviews] KV unreachable — returning empty list:", (err as Error)?.message);
+    return [];
+  }
 }
