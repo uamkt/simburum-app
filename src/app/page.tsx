@@ -18,27 +18,28 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
   const hook = pickHook(searchParams?.v);
   return (
     <div className="space-y-12 pt-8">
-      {/* Hero */}
+      {/* Hero — ★ v3.0 心부름연구소 (2026-05-27) */}
       <section className="text-center pt-6">
-        <div className="serif text-6xl font-bold text-wine leading-none tracking-tight">팔자고</div>
-        <div className="text-[10px] tracking-[0.3em] text-ink-muted mt-1">PAL-JA-GO · 八字考</div>
+        <div className="serif text-6xl font-bold leading-none tracking-tight">
+          <span style={{ color: "#C0392B" }}>心</span><span className="text-wine">부름연구소</span>
+        </div>
+        <div className="text-[10px] tracking-[0.3em] text-ink-muted mt-1">SIM-BU-RUM · 마음을 부르는 연구</div>
         <p className="serif text-sm text-wine mt-6 leading-relaxed">{hook.copy}</p>
 
-        {/* v2.1 시그너처 (2026-05-27) — 환속한 승려 IP 직접 명시. 시장 8개 비즈 0건 차별화. */}
+        {/* v3.0 시그너처 — 心 3대 분석 (心性·心情·良心). 매칭율 94% paljago-app 재활용. */}
         <h1 className="serif text-2xl font-bold text-ink mt-3 leading-snug">
-          &ldquo;환속한 승려의 시선으로<br/>
-          <span className="text-wine">사주를 봅니다.&rdquo;</span>
+          &ldquo;<span style={{ color: "#C0392B" }}>心</span>(마음)이 부르는 것을<br/>
+          <span className="text-wine">짚어드립니다.&rdquo;</span>
         </h1>
-        <p className="serif text-sm text-ink-soft mt-3 leading-relaxed">
-          동국대 불교학과 출신 자운 원장이 직접 짚어드립니다
+        <p className="serif text-sm text-ink-soft mt-3 leading-relaxed tracking-wide">
+          心性 · 心情 · 良心 — 세 갈래의 만남에서
         </p>
-        {/* J-5 AI 표기 (2026-05-27) — 자운 직접 풀이 + AI 도구 보조 투명성 */}
         <p className="text-[11px] text-ink-muted mt-2 leading-relaxed">
-          자평진전 분석 모델을 AI 도구로 정리하고 자운 원장이 직접 검수합니다.
+          동국대 불교학과 출신 · 환속 후 명리 17년 · 정해(井海) 원장
         </p>
-        {/* ★ 2026-05-26 italic 제거 — 자운 IP 톤(정적·차분, 전직 승려)에 부적합. letterSpacing wide로 운치 강조. */}
-        <p className="serif text-xs text-ink-muted mt-2 leading-relaxed tracking-wide">
-          이번엔 진짜 마지막 사랑일까. 사주가 답합니다.
+        {/* J-5 AI 표기 — 정해 직접 풀이 + AI 도구 보조 투명성 */}
+        <p className="text-[11px] text-ink-muted mt-2 leading-relaxed">
+          자평진전 분석 모델을 AI 도구로 정리하고 정해 원장이 직접 心을 검수합니다.
         </p>
 
         <Link
@@ -46,29 +47,29 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
           className="inline-block mt-8 wine-grad text-white font-medium px-8 py-4 rounded-full shadow-lg shadow-wine/20"
           data-hook={`hook${hook.idx + 1}`}
         >
-          자운 원장이 방향을 짚어드립니다 →
+          정해 원장이 心을 짚어드립니다 →
         </Link>
-        <p className="text-[11px] text-ink-muted mt-4">2분 입력 · 결과지 1장 무료 미리보기</p>
+        <p className="text-[11px] text-ink-muted mt-4">2분 입력 · 心 한 줄 무료 미리보기</p>
 
-        {/* v4.1 §6.2 — 서비스 3줄 캡슐 */}
+        {/* 心 3대 분석 캡슐 */}
         <div className="mt-6 flex justify-center gap-2 text-[11px] flex-wrap">
-          <span className="px-3 py-1 rounded-full bg-hanji-soft border border-gold/40 text-ink-soft">사주명리상담</span>
-          <span className="px-3 py-1 rounded-full bg-hanji-soft border border-gold/40 text-ink-soft">A4 인장 결과지</span>
-          <span className="px-3 py-1 rounded-full bg-hanji-soft border border-gold/40 text-ink-soft">30분 전화상담</span>
+          <span className="px-3 py-1 rounded-full bg-hanji-soft border border-gold/40 text-ink-soft">心性 분석</span>
+          <span className="px-3 py-1 rounded-full bg-hanji-soft border border-gold/40 text-ink-soft">心情 분석</span>
+          <span className="px-3 py-1 rounded-full bg-hanji-soft border border-gold/40 text-ink-soft">良心 분석</span>
         </div>
 
-        {/* v4.1 §6.2 — 보장 문구 */}
+        {/* 보장 문구 */}
         <p className="text-[11px] text-wine mt-4 font-medium">
-          만족도 3.5점 미만 자동 환불 — 자운 원장 약속
+          만족도 3.5점 미만 자동 환불 — 정해 원장 약속
         </p>
       </section>
 
-      {/* J-6 4중 약속 박스 (2026-05-27) — 인트로 신뢰 신호 */}
+      {/* 4중 약속 박스 — 정해 원장 톤 */}
       <section className="rounded-2xl bg-hanji-soft/70 p-5 border border-wine/30">
-        <h3 className="serif text-sm font-bold text-wine text-center mb-3 tracking-wide">자운 원장 4중 약속</h3>
+        <h3 className="serif text-sm font-bold text-wine text-center mb-3 tracking-wide">정해 원장 4중 약속</h3>
         <ul className="space-y-1.5 text-xs text-ink-soft leading-relaxed">
-          <li className="flex gap-2"><span className="serif text-wine font-bold w-4">玄</span><span>신점·굿·부적이 아닙니다 — 자평진전 정통 명리학</span></li>
-          <li className="flex gap-2"><span className="serif text-wine font-bold w-4">心</span><span>AI 도구 보조 분석 — 자운 원장이 직접 검수합니다</span></li>
+          <li className="flex gap-2"><span className="serif text-wine font-bold w-4">玄</span><span>신점·굿·부적이 아닙니다 — 자평진전 정통 명리학 17년</span></li>
+          <li className="flex gap-2"><span className="serif font-bold w-4" style={{ color: "#C0392B" }}>心</span><span>AI 도구 보조 분석 — 정해 원장이 직접 心을 검수합니다</span></li>
           <li className="flex gap-2"><span className="serif text-wine font-bold w-4">眞</span><span>후기 진정성 — 가짜 후기 0건, 인증 구매자만 게시</span></li>
           <li className="flex gap-2"><span className="serif text-wine font-bold w-4">還</span><span>환불 24시간 약속 — 만족도 3.5점 미만 자동 환불</span></li>
         </ul>
@@ -84,29 +85,29 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
         </ul>
       </section>
 
-      {/* 자운 원장 소개 — v4 핵심 권위 섹션 */}
+      {/* 정해 원장 소개 — 心부름연구소 핵심 권위 섹션 (v3.0) */}
       <section className="rounded-2xl cert-paper p-6 relative">
         <div className="absolute right-4 top-4 w-12 h-12 border-2 border-wine rounded-full flex items-center justify-center serif font-bold text-wine rotate-6 bg-hanji-soft/80 text-base">
-          紫雲
+          井海
         </div>
-        <h2 className="serif text-lg font-bold text-wine mb-3">자운 원장 (紫雲)</h2>
+        <h2 className="serif text-lg font-bold text-wine mb-3">정해 원장 (井海)</h2>
         <div className="text-xs text-ink-soft leading-relaxed space-y-2">
-          <p>동국대학교 불교학과 학사 졸업. 조계종 출가 약 십여 년 후 환속(還俗).</p>
-          <p>현 철학관 원장 겸 명리상담 전문. 자평진전(子平眞詮)·적천수(滴天髓)·궁통보감(窮通寶鑑) 연구.</p>
-          {/* ★ 2026-05-26 italic 제거 — 자운 인장 톤(정적·차분) 적합 + tracking-wide 운치. */}
-          <p className="serif text-wine pt-2 tracking-wide">&ldquo;환속한 승려의 시선으로 사주를 봅니다.&rdquo;</p>
+          <p>동국대학교 불교학과 학사 졸업. 조계종 출가 약 십여 년 후 환속(還俗) 명리 17년.</p>
+          <p>心부름연구소 원장. 자평진전·적천수·궁통보감 + 心 3대 분석(心性·心情·良心) 통합 연구.</p>
+          <p>호 정해(井海) — 우물(井)의 깊이로 한 사람의 마음을, 바다(海)의 넓이로 그 마음의 우주를 짚는다는 뜻.</p>
+          <p className="serif text-wine pt-2 tracking-wide">&ldquo;<span style={{ color: "#C0392B" }}>心</span>(마음)이 부르는 것을 짚어드립니다.&rdquo;</p>
         </div>
       </section>
 
-      {/* 차별점 4가지 (v4 — 4채널 통합) */}
+      {/* 心 3대 분석 소개 — 心性·心情·良心 */}
       <section>
-        <h2 className="serif text-lg font-bold text-wine mb-4 text-center">팔자고가 짚는 길</h2>
+        <h2 className="serif text-lg font-bold text-wine mb-4 text-center">心부름연구소가 짚는 세 갈래</h2>
         <div className="space-y-3">
           {[
-            ["자운 원장이 직접 짚어드립니다", "동국대 불교학과 출신 + 조계종 환속 + 명리상담 전문. 단정 회피, 방향만."],
-            ["사주 5축 결과지", "끌리는 이성 패턴 · 현재 인연 · 새 인연 시기 · 자존감 회복 · '이번엔 다를 수 있습니다'."],
-            ["A4 PDF 인장 결과지", "자운 원장 인장(印章)이 찍힌 A4 결과지. 디지털 다운로드 + 인쇄 봉투 배송 옵션."],
-            ["30분 전화상담 (Premium)", "결과지 5축 중 가장 궁금한 1~2축을 자운 원장이 직접 30분 통화로 심층 해설."]
+            ["心性 — 타고난 성품과 기질", "성격·재능·관계 스타일을 사주 일주(日柱)에서 짚어드립니다. 내가 왜 이런 사람인지 정해 원장이 깊이 풀어드립니다."],
+            ["心情 — 감정·인연·관계 흐름", "사주 합·충에서 마음의 흐름과 인연의 시기를 짚어드립니다. 지금 마음이 왜 무거운지, 언제 풀리는지."],
+            ["良心 — 도덕·결단·직업의 방향", "사주 격국에서 중요한 결단의 방향을 짚어드립니다. 이직·결혼·사업 같은 큰 선택 앞에서."],
+            ["A4 印 결과지 + 30분 전화상담 (종합)", "정해 원장의 印(인장)이 찍힌 A4 결과지 + 30분 직접 통화 심층 해설 (종합 心분석)."]
           ].map(([t, d]) => (
             <div key={t} className="rounded-xl bg-hanji-soft p-4 border border-hanji-deep">
               <div className="serif font-bold text-ink">{t}</div>

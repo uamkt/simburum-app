@@ -19,12 +19,13 @@ export const runtime = "edge";
 
 const SIZE = { width: 1200, height: 630 };
 
-// 자운 원장 — 단일 IP
-const JAUN = {
-  name: "자운 원장 · 紫雲",
-  sig: "환속한 승려의 시선으로 사주를 봅니다.",
-  border: "#4A2C5A", // 자운 자색
-  accent: "#D4A574"  // 한지 금
+// ★ 2026-05-27 v3.0 心부름연구소 — 정해(井海) 원장 단일 IP (자운 PNG 그대로 활용)
+const CHARACTER = {
+  name: "정해 원장 · 井海",
+  sig: "心(마음)이 부르는 것을 짚어드립니다.",
+  border: "#4A2C5A", // 자색 유지
+  accent: "#D4A574", // 한지 금 유지
+  ink: "#C0392B"     // 心 朱紅 추가
 } as const;
 
 export async function GET(req: Request) {
@@ -64,13 +65,13 @@ export async function GET(req: Request) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={charImageUrl}
-            alt={JAUN.name}
+            alt={CHARACTER.name}
             width={400}
             height={500}
             style={{
               objectFit: "cover",
               borderRadius: 24,
-              border: `4px solid ${JAUN.border}`,
+              border: `4px solid ${CHARACTER.border}`,
               boxShadow: "0 12px 40px rgba(0,0,0,0.15)"
             }}
           />
@@ -87,11 +88,11 @@ export async function GET(req: Request) {
             padding: "60px 80px 60px 20px"
           }}
         >
-          <div style={{ display: "flex", fontSize: 28, color: JAUN.border, letterSpacing: "0.25em", fontWeight: 700 }}>
-            팔자고 · 八字考
+          <div style={{ display: "flex", fontSize: 28, color: CHARACTER.border, letterSpacing: "0.25em", fontWeight: 700 }}>
+            心부름연구소 · 心 3대 분석
           </div>
-          <div style={{ display: "flex", fontSize: 88, color: JAUN.border, fontWeight: 900, marginTop: 20, letterSpacing: "-0.02em" }}>
-            팔자고
+          <div style={{ display: "flex", fontSize: 88, color: CHARACTER.border, fontWeight: 900, marginTop: 20, letterSpacing: "-0.02em" }}>
+            <span style={{ color: CHARACTER.ink }}>心</span>부름연구소
           </div>
           <div
             style={{
@@ -107,13 +108,13 @@ export async function GET(req: Request) {
           </div>
           {/* ★ 2026-05-26 italic 제거 — satori NotoSerifKR italic 미지원 학습 + 자운 인장 톤(정적·차분)에 italic 부적합. letterSpacing 1.5px로 운치 강조. */}
           <div style={{ display: "flex", fontSize: 22, color: "#8A8275", marginTop: 24, letterSpacing: "1.5px" }}>
-            &ldquo;{JAUN.sig}&rdquo;
+            &ldquo;{CHARACTER.sig}&rdquo;
           </div>
-          <div style={{ display: "flex", fontSize: 18, color: JAUN.accent, marginTop: 12, letterSpacing: "0.15em" }}>
-            자운 원장 · 동국대 불교학과 · 환속 후 명리상담
+          <div style={{ display: "flex", fontSize: 18, color: CHARACTER.accent, marginTop: 12, letterSpacing: "0.15em" }}>
+            정해(井海) 원장 · 동국대 불교학과 · 환속 후 명리 17년
           </div>
-          <div style={{ display: "flex", fontSize: 20, color: JAUN.border, marginTop: 24, letterSpacing: "0.2em" }}>
-            paljago.co.kr
+          <div style={{ display: "flex", fontSize: 20, color: CHARACTER.border, marginTop: 24, letterSpacing: "0.2em" }}>
+            simburum.kr
           </div>
         </div>
       </div>

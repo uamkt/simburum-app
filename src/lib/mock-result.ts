@@ -203,7 +203,7 @@ export function getSampleOrder(id: string): OrderRecord | null {
     saju: SAMPLE_SAJU,
     birth: SAMPLE_BIRTH,
     userKeyword: "이직",
-    characterId: "jaun",
+    characterId: "jeonghae",
     interpretation: makeInterpretation(tier),
     createdAt: SAMPLE_CREATED,
     paidAt: SAMPLE_CREATED,

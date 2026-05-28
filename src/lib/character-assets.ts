@@ -30,8 +30,9 @@ import type { CharacterId } from "./persona";
  * Higgsfield 라운드 1 PNG 통합 토글.
  * 새 PNG 라운드 발주 시 false 전환하여 svg fallback 복귀 가능.
  */
+// ★ 2026-05-26 v3.0: jaun → jeonghae 호 변경. PNG 파일명은 jaun*.png 유지 (자산 재활용).
 const HAS_HERO_PNG: Record<CharacterId, boolean> = {
-  jaun: true
+  jeonghae: true
 };
 
 /**
@@ -74,10 +75,11 @@ const ACTION_FILENAME: Record<CharacterAction, string> = {
  * 메인 hero 이미지 — 결과지 헤더·랜딩 등 기본 표시.
  * PNG 미통합 상태에서는 svg placeholder fallback.
  */
-export function characterImagePath(id: CharacterId): string {
-  return HAS_HERO_PNG[id]
-    ? `/characters/${id}.png`
-    : `/characters/${id}.svg`;
+// ★ 2026-05-26 v3.0: id "jeonghae"로 변경되었으나 PNG 파일은 jaun*.png 그대로 활용 (자산 재활용).
+export function characterImagePath(_id: CharacterId): string {
+  return HAS_HERO_PNG[_id]
+    ? `/characters/jaun.png`
+    : `/characters/jaun.svg`;
 }
 
 /**
