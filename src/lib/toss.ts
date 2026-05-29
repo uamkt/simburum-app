@@ -14,9 +14,9 @@ export const PRICES: Record<Tier, number> = {
 };
 
 export const PRODUCT_NAMES: Record<Tier, string> = {
-  Light: "팔자고 · 오늘의 이성운",
-  Standard: "팔자고 · 3개월 인연 흐름",
-  Premium: "팔자고 · 1년 인연 캘린더 + 부적 키링"
+  Light: "心부름연구소 · 오늘의 이성운",
+  Standard: "心부름연구소 · 3개월 인연 흐름",
+  Premium: "心부름연구소 · 1년 인연 캘린더 + 부적 키링"
 };
 
 export interface ConfirmInput {

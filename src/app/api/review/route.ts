@@ -78,6 +78,6 @@ export async function POST(req: Request) {
     status: review.status,
     message: review.status === "PUBLISHED"
       ? "후기를 등록해주셔서 감사합니다. 후기 페이지에 바로 게시됩니다."
-      : "후기가 접수되었습니다. 자운 원장 확인 후 게시 여부를 결정해드립니다."
+      : "후기가 접수되었습니다. 정해 원장 확인 후 게시 여부를 결정해드립니다."
   });
 }

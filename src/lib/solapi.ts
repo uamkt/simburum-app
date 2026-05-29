@@ -95,7 +95,7 @@ export function smsIssued(args: { to: string; orderId: string; resultUrl: string
   return send({
     to: args.to,
     text:
-      `[팔자고] 자운 원장 결과지 발급 완료\n` +
+      `[心부름연구소] 정해 원장 결과지 발급 완료\n` +
       `발급번호: ${args.orderId}\n` +
       `결과지 보기: ${args.resultUrl}\n` +
       `만족도 3.5점 미만 자동 환불 — 환불 24시간 약속.`
@@ -106,9 +106,9 @@ export function smsRefundReceived(args: { to: string; orderId: string }) {
   return send({
     to: args.to,
     text:
-      `[팔자고] 환불 신청이 접수되었습니다.\n` +
+      `[心부름연구소] 환불 신청이 접수되었습니다.\n` +
       `발급번호: ${args.orderId}\n` +
-      `자운 원장 환불 24시간 약속에 따라 24시간 이내 처리 결과를 안내드립니다.\n` +
+      `정해 원장 환불 24시간 약속에 따라 24시간 이내 처리 결과를 안내드립니다.\n` +
       `문의: 카카오톡 @paljago`
   });
 }
@@ -117,7 +117,7 @@ export function smsRefundCompleted(args: { to: string; orderId: string; amount: 
   return send({
     to: args.to,
     text:
-      `[팔자고] 환불 처리 완료\n` +
+      `[心부름연구소] 환불 처리 완료\n` +
       `발급번호: ${args.orderId}\n` +
       `환불 금액: ${args.amount.toLocaleString("ko-KR")}원\n` +
       `카드사·PG사 정산 일정에 따라 1~5영업일 내 입금됩니다.`
@@ -128,8 +128,8 @@ export function smsSatisfactionRequest(args: { to: string; orderId: string; form
   return send({
     to: args.to,
     text:
-      `[팔자고] 자운 원장 결과지는 어떠셨습니까?\n` +
+      `[心부름연구소] 정해 원장 결과지는 어떠셨습니까?\n` +
       `1분 만족도 평가에 참여해 주십시오: ${args.formUrl}\n` +
-      `3.5점 미만은 자운 원장 직접 검토 후 자동 환불 안내드립니다.`
+      `3.5점 미만은 정해 원장 직접 검토 후 자동 환불 안내드립니다.`
   });
 }

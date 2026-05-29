@@ -1,5 +1,5 @@
 /**
- * 팔자고 결과지 A4 PDF — 자운 원장(紫雲) 인장 결과지
+ * 心부름연구소 결과지 A4 PDF — 정해 원장(井海) 인장 결과지
  *
  * v4 발주서 §5 직계:
  *   - A4 (210 × 297 mm), 여백 상하 20 / 좌우 18
@@ -133,7 +133,7 @@ function PageFooter({ orderId }: { orderId: string }) {
   return (
     <View style={styles.footer} fixed>
       <Text>{FOOTER_LEGAL}</Text>
-      <Text style={styles.footerSeal}>紫雲 · No. {orderId}</Text>
+      <Text style={styles.footerSeal}>井海 · No. {orderId}</Text>
     </View>
   );
 }
@@ -147,27 +147,27 @@ export function PaljagoResultPDF({ order }: { order: OrderRecord }) {
   const isStar = (m: string) => m.startsWith("6월") || m.startsWith("12월");
 
   return (
-    <Document title={`팔자고 결과지 ${order.orderId}`} author="자운 원장 (紫雲)">
+    <Document title={`心부름연구소 결과지 ${order.orderId}`} author="정해 원장 (井海)">
       {/* ───── 1p: 표지 ───── */}
       <Page size="A4" style={styles.page}>
         <View style={styles.coverWrap}>
           <Text style={styles.coverBrandSmall}>八字考 · PAL-JA-GO</Text>
-          <Text style={styles.coverTitle}>팔자고 명리상담 결과지</Text>
+          <Text style={styles.coverTitle}>心부름연구소 명리상담 결과지</Text>
           <Text style={styles.coverSub}>&ldquo;환속한 승려의 시선으로 사주를 봅니다.&rdquo;</Text>
           <Text style={styles.coverHeadline}>{i.headline}</Text>
           <View style={styles.coverInfoBox}>
             <View style={styles.coverInfoRow}><Text style={styles.coverInfoLabel}>발 급 번 호</Text><Text style={styles.coverInfoValue}>{order.orderId}</Text></View>
             <View style={styles.coverInfoRow}><Text style={styles.coverInfoLabel}>발 급 일</Text><Text style={styles.coverInfoValue}>{issuedDate}</Text></View>
             <View style={styles.coverInfoRow}><Text style={styles.coverInfoLabel}>티     어</Text><Text style={styles.coverInfoValue}>{order.tier}</Text></View>
-            <View style={styles.coverInfoRow}><Text style={styles.coverInfoLabel}>발 급 자</Text><Text style={styles.coverInfoValue}>자운 원장 (紫雲)</Text></View>
+            <View style={styles.coverInfoRow}><Text style={styles.coverInfoLabel}>발 급 자</Text><Text style={styles.coverInfoValue}>정해 원장 (井海)</Text></View>
           </View>
-          <Text style={styles.coverIssuer}>자운(紫雲) — 동국대 불교학과 · 환속 후 명리상담</Text>
+          <Text style={styles.coverIssuer}>정해(井海) — 동국대 불교학과 · 환속 후 명리상담</Text>
           {/* J-8 정통 IP 출처 박스 (2026-05-27) */}
           <Text style={styles.coverSources}>IP 출처: 자평진전(子平眞詮) · 적천수(滴天髓) · 궁통보감(窮通寶鑑)</Text>
           {/* J-5 AI 표기 (2026-05-27) */}
-          <Text style={styles.coverAiNote}>본 결과지는 자운 원장의 자평진전 분석 모델을 AI 도구로 정리한 것이며, 최종 풀이는 자운 원장이 직접 검수합니다.</Text>
+          <Text style={styles.coverAiNote}>본 결과지는 정해 원장의 자평진전 분석 모델을 AI 도구로 정리한 것이며, 최종 풀이는 정해 원장이 직접 검수합니다.</Text>
           <View style={styles.coverSeal}>
-            <Text style={styles.coverSealText}>紫雲</Text>
+            <Text style={styles.coverSealText}>井海</Text>
           </View>
         </View>
         <PageFooter orderId={order.orderId} />
@@ -176,7 +176,7 @@ export function PaljagoResultPDF({ order }: { order: OrderRecord }) {
       {/* ───── 2p: 사주 8자 + 오행 + 1축 ───── */}
       <Page size="A4" style={styles.page}>
         <View style={styles.pageHeader}>
-          <Text style={styles.pageHeaderBrand}>팔자고 · 八字考</Text>
+          <Text style={styles.pageHeaderBrand}>心부름연구소 · 八字考</Text>
           <Text style={styles.pageHeaderInfo}>{order.tier} · {issuedDate}</Text>
         </View>
 
@@ -219,7 +219,7 @@ export function PaljagoResultPDF({ order }: { order: OrderRecord }) {
       {(ax.axis2_current || ax.axis3_new || ax.axis4_action || ax.axis5_closing) && (
         <Page size="A4" style={styles.page}>
           <View style={styles.pageHeader}>
-            <Text style={styles.pageHeaderBrand}>팔자고 · 八字考</Text>
+            <Text style={styles.pageHeaderBrand}>心부름연구소 · 八字考</Text>
             <Text style={styles.pageHeaderInfo}>{order.tier} · {issuedDate}</Text>
           </View>
 
@@ -276,7 +276,7 @@ export function PaljagoResultPDF({ order }: { order: OrderRecord }) {
       {calendar.length > 0 && (
         <Page size="A4" style={styles.page}>
           <View style={styles.pageHeader}>
-            <Text style={styles.pageHeaderBrand}>팔자고 · 八字考</Text>
+            <Text style={styles.pageHeaderBrand}>心부름연구소 · 八字考</Text>
             <Text style={styles.pageHeaderInfo}>{order.tier} · {issuedDate}</Text>
           </View>
           <Text style={styles.axisTitle}>1년 인연 캘린더 (Premium)</Text>
@@ -296,7 +296,7 @@ export function PaljagoResultPDF({ order }: { order: OrderRecord }) {
       {/* ───── 최종: 발급 마무리 페이지 (v4.1 §4 — 모든 티어 공통 권위 페이지) ───── */}
       <Page size="A4" style={styles.page}>
         <View style={styles.pageHeader}>
-          <Text style={styles.pageHeaderBrand}>팔자고 · 八字考</Text>
+          <Text style={styles.pageHeaderBrand}>心부름연구소 · 八字考</Text>
           <Text style={styles.pageHeaderInfo}>{order.tier} · {issuedDate}</Text>
         </View>
 
@@ -305,19 +305,19 @@ export function PaljagoResultPDF({ order }: { order: OrderRecord }) {
 
           {/* 큰 인장 80×80 */}
           <View style={styles.issuanceSealBig}>
-            <Text style={styles.issuanceSealBigText}>紫雲</Text>
+            <Text style={styles.issuanceSealBigText}>井海</Text>
           </View>
 
           {/* 친필 사인 자리 */}
           <View style={styles.issuanceSign}>
             <View style={styles.issuanceSignBox}>
-              <Text style={styles.issuanceSignPlaceholder}>자운 원장 친필 인장 자리</Text>
+              <Text style={styles.issuanceSignPlaceholder}>정해 원장 친필 인장 자리</Text>
             </View>
             <Text style={styles.issuanceSignLabel}>발 급 자 (印)</Text>
           </View>
 
           {/* 발급자명 */}
-          <Text style={styles.issuanceIssuer}>자운 원장 (紫雲)</Text>
+          <Text style={styles.issuanceIssuer}>정해 원장 (井海)</Text>
           <Text style={styles.issuanceBackground}>동국대학교 불교학과 · 환속 후 명리상담 전문</Text>
 
           {/* 법무 푸터 강화 */}

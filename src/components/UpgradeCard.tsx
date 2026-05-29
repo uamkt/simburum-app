@@ -24,7 +24,7 @@ export default function UpgradeCard({ currentTier }: UpgradeCardProps) {
         더 넓은 시야로 짚어 보시려면
       </div>
       <p className="text-[11px] text-ink-muted text-center mb-4 leading-relaxed">
-        자운 원장 정통 명리 풀이를 단계별로 받아보실 수 있습니다.
+        정해 원장 정통 명리 풀이를 단계별로 받아보실 수 있습니다.
       </p>
 
       <div className="space-y-2">
@@ -50,7 +50,7 @@ export default function UpgradeCard({ currentTier }: UpgradeCardProps) {
               <div className="serif font-bold text-wine text-sm">24,900<span className="text-[10px] ml-1">원</span></div>
             </div>
             <div className="text-[11px] text-ink-soft mt-1 leading-relaxed">
-              5축 결과지 + 12개월 인연 캘린더 + 30분 전화상담 + 자운 원장 인장 키링(200개 한정)
+              5축 결과지 + 12개월 인연 캘린더 + 30분 전화상담 + 정해 원장 인장 키링(200개 한정)
             </div>
           </Link>
         )}
@@ -59,7 +59,7 @@ export default function UpgradeCard({ currentTier }: UpgradeCardProps) {
       <div className="mt-4 pt-3 border-t border-dashed border-hanji-deep">
         <ul className="space-y-1 text-[10px] text-ink-soft leading-relaxed">
           <li className="flex gap-1.5"><span className="text-wine">·</span>환불 24시간 약속 — 발급 클릭 전 7일 이내 100% 환불</li>
-          <li className="flex gap-1.5"><span className="text-wine">·</span>만족도 3.5점 미만 자동 환불 — 자운 원장 직접 약속</li>
+          <li className="flex gap-1.5"><span className="text-wine">·</span>만족도 3.5점 미만 자동 환불 — 정해 원장 직접 약속</li>
           <li className="flex gap-1.5"><span className="text-wine">·</span>가짜 후기 0건 — 인증 구매자 후기만 게시</li>
         </ul>
       </div>

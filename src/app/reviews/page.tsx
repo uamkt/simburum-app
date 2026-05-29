@@ -9,8 +9,8 @@ import { listPublishedReviews } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "팔자고 후기 — 자운 원장 인증 구매자만",
-  description: "자운 원장 결과지를 직접 받아보신 분들의 후기. 가짜 후기 0건 약속."
+  title: "心부름연구소 후기 — 정해 원장 인증 구매자만",
+  description: "정해 원장 결과지를 직접 받아보신 분들의 후기. 가짜 후기 0건 약속."
 };
 
 function Stars({ score }: { score: number }) {
@@ -29,10 +29,10 @@ export default async function ReviewsPage() {
     <div className="pt-8 pb-12 space-y-8">
       <header className="text-center">
         <div className="text-[10px] tracking-[0.3em] text-gold-deep">PAL-JA-GO · 八字考</div>
-        <h1 className="serif text-2xl font-bold text-wine mt-2">자운 원장 결과지 후기</h1>
+        <h1 className="serif text-2xl font-bold text-wine mt-2">정해 원장 결과지 후기</h1>
         <p className="serif text-sm text-ink-soft mt-3 leading-relaxed">
           인증 구매자만 후기를 작성하실 수 있습니다.<br/>
-          가짜 후기 0건 약속 — 자운 원장 직접 검수.
+          가짜 후기 0건 약속 — 정해 원장 직접 검수.
         </p>
       </header>
 
@@ -40,7 +40,7 @@ export default async function ReviewsPage() {
         <div className="serif text-wine font-bold text-center mb-2 tracking-wide">후기 진정성 약속</div>
         <ul className="space-y-1">
           <li className="flex gap-2"><span className="text-wine">·</span>발급 완료된 주문에 한해 작성 가능합니다.</li>
-          <li className="flex gap-2"><span className="text-wine">·</span>4점 이상 후기는 자동 게시, 3점 이하는 자운 원장 확인 후 게시합니다.</li>
+          <li className="flex gap-2"><span className="text-wine">·</span>4점 이상 후기는 자동 게시, 3점 이하는 정해 원장 확인 후 게시합니다.</li>
           <li className="flex gap-2"><span className="text-wine">·</span>구매자 본인 닉네임 외 이름·전화·이메일은 게시되지 않습니다.</li>
         </ul>
       </section>

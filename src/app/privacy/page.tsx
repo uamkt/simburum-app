@@ -1,4 +1,4 @@
-export const metadata = { title: "개인정보처리방침 — 팔자고" };
+export const metadata = { title: "개인정보처리방침 — 心부름연구소" };
 
 export default function Privacy() {
   return (
@@ -11,7 +11,7 @@ export default function Privacy() {
       <div className="mt-6 space-y-4 text-sm leading-relaxed">
         <Section title="1. 수집 항목">
           이름(선택), 이메일, 휴대폰(선택), 생년월일, 출생시간, 성별, 사용자 자유 키워드(선택), 결제정보, 접속 로그(IP·User-Agent·요청 시각).
-          ※ 카드번호·CVC는 토스페이먼츠가 보관하며, 팔자고 서버에 저장하지 않습니다.
+          ※ 카드번호·CVC는 토스페이먼츠가 보관하며, 心부름연구소 서버에 저장하지 않습니다.
         </Section>
         <Section title="2. 수집 및 이용 목적">
           (1) 결제 처리 및 거래 검증 · (2) 결과지 발송 및 카카오 알림톡 발송(휴대폰 입력 시) · (3) 환불·청약철회 처리 · (4) 문의 응대 · (5) 부정 이용 방지 및 서비스 개선.

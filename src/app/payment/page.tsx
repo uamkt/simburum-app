@@ -31,7 +31,7 @@ function PaymentInner() {
     try {
       await widget.requestPayment({
         orderId,
-        orderName: `팔자고 · ${tier}`,
+        orderName: `心부름연구소 · ${tier}`,
         successUrl: `${window.location.origin}/payment/success`,
         failUrl: `${window.location.origin}/payment/fail`,
         customerEmail: undefined
@@ -52,7 +52,7 @@ function PaymentInner() {
         <p className="serif font-bold text-2xl text-ink mt-3">
           {amount.toLocaleString()}<span className="text-sm ml-1">원</span>
         </p>
-        <p className="text-xs text-ink-soft mt-1">팔자고 · {tier}</p>
+        <p className="text-xs text-ink-soft mt-1">心부름연구소 · {tier}</p>
       </header>
 
       <div id="payment-method" className="rounded-xl overflow-hidden border border-hanji-deep bg-white" />
@@ -64,7 +64,7 @@ function PaymentInner() {
       </button>
 
       <p className="text-[10px] text-ink-muted text-center leading-relaxed">
-        결제 처리는 토스페이먼츠가 담당합니다. 카드번호·CVC는 팔자고 서버에 저장되지 않습니다.
+        결제 처리는 토스페이먼츠가 담당합니다. 카드번호·CVC는 心부름연구소 서버에 저장되지 않습니다.
       </p>
     </div>
   );

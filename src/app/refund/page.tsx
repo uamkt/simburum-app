@@ -1,4 +1,4 @@
-export const metadata = { title: "환불·청약철회 — 팔자고" };
+export const metadata = { title: "환불·청약철회 — 心부름연구소" };
 
 export default function Refund() {
   return (
@@ -11,10 +11,10 @@ export default function Refund() {
       <div className="mt-6 space-y-4 text-sm">
         {/* J-11 환불 24시간 약속 (2026-05-27) */}
         <div className="rounded-xl bg-wine/10 p-4 border border-wine/30">
-          <div className="serif font-bold text-wine text-center tracking-wide">자운 원장 환불 24시간 약속</div>
+          <div className="serif font-bold text-wine text-center tracking-wide">정해 원장 환불 24시간 약속</div>
           <p className="text-xs text-ink-soft text-center mt-2 leading-relaxed">
             환불 신청 접수 후 <b>24시간 이내</b> 처리 + 처리 완료 SMS 자동 발송.<br/>
-            만족도 3.5점 미만 평가 시 자운 원장 자동 환불 검토.
+            만족도 3.5점 미만 평가 시 정해 원장 자동 환불 검토.
           </p>
         </div>
 
@@ -38,9 +38,9 @@ export default function Refund() {
         <div>
           <h2 className="serif font-bold text-ink">처리 시간 — 24시간 약속</h2>
           <ul className="mt-2 space-y-1 text-xs leading-relaxed">
-            <li>· <b>접수 처리</b>: 24시간 이내 자운 원장 직접 확인 + SMS 안내 발송</li>
-            <li>· 카드 결제: 자운 측 처리 24시간 + 카드사 영업일 3~5일</li>
-            <li>· 카카오페이·네이버페이·토스페이: 자운 측 처리 24시간 + PG 영업일 1~3일</li>
+            <li>· <b>접수 처리</b>: 24시간 이내 정해 원장 직접 확인 + SMS 안내 발송</li>
+            <li>· 카드 결제: 心부름연구소 측 처리 24시간 + 카드사 영업일 3~5일</li>
+            <li>· 카카오페이·네이버페이·토스페이: 心부름연구소 측 처리 24시간 + PG 영업일 1~3일</li>
             <li>· 가상계좌: 입금자 계좌 등록 후 1일</li>
           </ul>
         </div>

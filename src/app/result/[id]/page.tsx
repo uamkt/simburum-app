@@ -26,15 +26,15 @@ export default async function ResultPage({ params }: { params: { id: string } })
     <article className="pt-6 pb-12 space-y-8">
       {/* 헤더 + 발급 정보 */}
       <header className="cert-paper rounded-2xl px-6 py-7 relative">
-        {/* 자운 원장 인장(印章) — 자색 테두리 + "紫雲" 한자 */}
+        {/* 정해 원장 인장(印章) — 자색 테두리 + "井海" 한자 */}
         <div className="absolute right-4 top-4 w-12 h-12 border-2 rounded-full flex items-center justify-center serif font-bold rotate-6 bg-hanji-soft/80 text-[15px]"
              style={{ borderColor: char.color.primary, color: char.color.primary }}>
-          紫雲
+          井海
         </div>
-        <div className="text-[10px] tracking-[0.3em] text-gold-deep text-center">★ 팔자고 · 八字考 · 명리상담 결과지 ★</div>
+        <div className="text-[10px] tracking-[0.3em] text-gold-deep text-center">★ 心부름연구소 · 心 3대 분석 · 정해 원장 ★</div>
         <h1 className="serif text-2xl font-bold text-ink text-center mt-2 leading-snug">{i.headline}</h1>
         <div className="text-[10px] text-ink-muted text-center mt-2 leading-relaxed">
-          발급: 자운 원장(紫雲) · 동국대 불교학과 · 환속 후 명리상담
+          발급: 정해 원장(井海) · 동국대 불교학과 · 환속 후 명리상담
         </div>
 
         {/* 사주 8자 */}
@@ -63,7 +63,7 @@ export default async function ResultPage({ params }: { params: { id: string } })
         </div>
         {/* J-5 AI 표기 (2026-05-27) */}
         <p className="text-[10px] text-ink-muted text-center mt-2 leading-relaxed">
-          본 결과지는 자운 원장의 자평진전 분석 모델을 AI 도구로 정리한 것이며, 최종 풀이는 자운 원장이 직접 검수합니다.
+          본 결과지는 정해 원장의 자평진전 분석 모델을 AI 도구로 정리한 것이며, 최종 풀이는 정해 원장이 직접 검수합니다.
         </p>
       </header>
 
@@ -164,14 +164,14 @@ export default async function ResultPage({ params }: { params: { id: string } })
 
       {/* A4 PDF 다운로드 + 인쇄 보기 (v4 §5) */}
       <section className="rounded-2xl bg-hanji-soft p-4 border border-hanji-deep">
-        <div className="text-xs font-bold text-wine mb-2">자운 원장 인장 결과지 (A4)</div>
+        <div className="text-xs font-bold text-wine mb-2">정해 원장 인장 결과지 (A4)</div>
         <div className="flex flex-col gap-2">
           <a
             href={`/api/result/${order.orderId}/pdf`}
             className="block text-center text-sm wine-grad text-white font-medium py-3 rounded-xl"
             data-test="download-pdf"
           >
-            자운 원장 인장 결과지 (A4 PDF) 받기 →
+            정해 원장 인장 결과지 (A4 PDF) 받기 →
           </a>
           <a
             href={`/result/${order.orderId}/print`}

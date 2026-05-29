@@ -10,7 +10,7 @@ import { getOrder } from "@/lib/db";
 import "./print.css";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "팔자고 결과지 인쇄 — 자운 원장 (紫雲)" };
+export const metadata = { title: "心부름연구소 결과지 인쇄 — 정해 원장 (井海)" };
 
 export default async function PrintPage({ params }: { params: { id: string } }) {
   const order = await getOrder(params.id);
@@ -23,30 +23,30 @@ export default async function PrintPage({ params }: { params: { id: string } }) 
 
   return (
     <div className="print-root">
-      {/* 표지 */}
+      {/* 표지 — ★ v3.0 心부름연구소 (2026-05-27) */}
       <section className="print-cover print-page">
-        <div className="cover-brand">八字考 · PAL-JA-GO</div>
-        <h1 className="cover-title">팔자고 명리상담 결과지</h1>
-        <p className="cover-sub">&ldquo;환속한 승려의 시선으로 사주를 봅니다.&rdquo;</p>
+        <div className="cover-brand">心부름연구소 · 心 3대 분석</div>
+        <h1 className="cover-title">心부름연구소 명리상담 결과지</h1>
+        <p className="cover-sub">&ldquo;心(마음)이 부르는 것을 짚어드립니다. 心性·心情·良心 — 세 갈래의 만남에서.&rdquo;</p>
         <h2 className="cover-headline">{i.headline}</h2>
         <div className="cover-info-box">
           <div><span>발 급 번 호</span><b>{order.orderId}</b></div>
           <div><span>발 급 일</span><b>{issuedDate}</b></div>
           <div><span>티     어</span><b>{order.tier}</b></div>
-          <div><span>발 급 자</span><b>자운 원장 (紫雲)</b></div>
+          <div><span>발 급 자</span><b>정해 원장 (井海)</b></div>
         </div>
-        <p className="cover-issuer">자운(紫雲) — 동국대 불교학과 · 환속 후 명리상담</p>
-        {/* J-8 정통 IP 출처 박스 (2026-05-27) */}
-        <p className="cover-sources">IP 출처: 자평진전(子平眞詮) · 적천수(滴天髓) · 궁통보감(窮通寶鑑) — 한국 사주명리 정통 3대 고전</p>
-        {/* J-5 AI 표기 (2026-05-27) */}
-        <p className="cover-ai-note">본 결과지는 자운 원장의 자평진전 분석 모델을 AI 도구로 정리한 것이며, 최종 풀이는 자운 원장이 직접 검수합니다.</p>
-        <div className="cover-seal">紫雲</div>
+        <p className="cover-issuer">정해(井海) — 동국대 불교학과 · 환속 후 명리 17년 · 心부름연구소 원장</p>
+        {/* 정통 IP 출처 박스 — 心 3대 분석 프레임 추가 */}
+        <p className="cover-sources">IP 출처: 자평진전(子平眞詮) · 적천수(滴天髓) · 궁통보감(窮通寶鑑) + 心 3대 분석 프레임 (心性·心情·良心)</p>
+        {/* AI 표기 — 정해 원장 검수 톤 */}
+        <p className="cover-ai-note">본 결과지는 정해 원장의 자평진전 분석 모델을 AI 도구로 정리한 것이며, 최종 풀이는 정해 원장이 직접 心을 검수합니다.</p>
+        <div className="cover-seal">井海</div>
       </section>
 
       {/* 사주 + 1축 */}
       <section className="print-page">
         <header className="print-header">
-          <div>팔자고 · 八字考</div>
+          <div>心부름연구소 · 心 3대 분석</div>
           <div>{order.tier} · {issuedDate}</div>
         </header>
 
@@ -85,7 +85,7 @@ export default async function PrintPage({ params }: { params: { id: string } }) 
       {(ax.axis2_current || ax.axis3_new || ax.axis4_action || ax.axis5_closing) && (
         <section className="print-page">
           <header className="print-header">
-            <div>팔자고 · 八字考</div>
+            <div>心부름연구소 · 心 3대 분석</div>
             <div>{order.tier} · {issuedDate}</div>
           </header>
 
@@ -138,7 +138,7 @@ export default async function PrintPage({ params }: { params: { id: string } }) 
       {calendar.length > 0 && (
         <section className="print-page">
           <header className="print-header">
-            <div>팔자고 · 八字考</div>
+            <div>心부름연구소 · 心 3대 분석</div>
             <div>{order.tier} · {issuedDate}</div>
           </header>
           <h3 className="axis-title">1년 인연 캘린더 (Premium)</h3>

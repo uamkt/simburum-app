@@ -46,7 +46,7 @@ export default function InputPage() {
   return (
     <div className="pt-6 pb-12 space-y-6">
       <header className="text-center">
-        <div className="serif text-3xl font-bold text-wine">팔자고</div>
+        <div className="serif text-3xl font-bold text-wine">心부름연구소</div>
         <p className="text-xs text-ink-muted mt-1">사주 8자를 입력해주세요</p>
       </header>
 

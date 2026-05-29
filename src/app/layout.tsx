@@ -40,7 +40,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p className="font-medium text-ink-soft">주식회사 유에이엠코리아텍 · 대표 박무진</p>
             <p>사업자등록번호: [W2 등록] · 통신판매업: [W2 등록]</p>
             <p>이메일 help@simburum.kr · 카카오 채널 @simburum</p>
-            <p className="flex gap-3 pt-2">
+            <p className="flex gap-3 pt-2 flex-wrap">
+              <a href="/about-jeonghae" className="underline" style={{ color: "#4A2C5A", fontWeight: 600 }}>정해 원장</a>
               <a href="/terms" className="underline">이용약관</a>
               <a href="/privacy" className="underline">개인정보처리방침</a>
               <a href="/refund" className="underline">환불·청약철회</a>

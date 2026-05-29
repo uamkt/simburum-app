@@ -1,6 +1,6 @@
 /**
  * GET /api/result/[id]/pdf
- *   결과지 A4 PDF 다운로드 (자운 원장 인장)
+ *   결과지 A4 PDF 다운로드 (정해 원장 인장)
  *
  *   v4 발주서 §5 직계.
  *   Node.js runtime 필수 (@react-pdf/renderer 는 Edge 미지원).

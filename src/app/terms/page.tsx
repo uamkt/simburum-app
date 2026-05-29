@@ -4,7 +4,7 @@
  * 변호사 검수 후 v1.1로 교체.
  */
 
-export const metadata = { title: "이용약관 — 팔자고" };
+export const metadata = { title: "이용약관 — 心부름연구소" };
 
 export default function Terms() {
   return (
@@ -16,7 +16,7 @@ export default function Terms() {
 
       <div className="mt-6 space-y-5 text-sm leading-relaxed">
         <Article n={1} title="목적">
-          본 약관은 주식회사 유에이엠코리아텍(이하 &quot;회사&quot;)이 운영하는 &quot;팔자고&quot;(paljago.co.kr · pal-ja-go.com,
+          본 약관은 주식회사 유에이엠코리아텍(이하 &quot;회사&quot;)이 운영하는 &quot;心부름연구소&quot;(simburum.kr · simburum.com,
           이하 &quot;서비스&quot;)의 이용과 관련하여 회사와 이용자의 권리·의무 및 책임사항을 규정함을 목적으로 합니다.
         </Article>
 
@@ -102,7 +102,7 @@ export default function Terms() {
 
         <div className="border-t border-hanji-deep pt-4 mt-6 text-xs text-ink-muted leading-relaxed">
           <p>부칙: 본 약관 v1.0(초안)은 2026-05-18부터 시행합니다. 변호사 검수 완료 후 v1.1을 게시하며, 개정 사항은 본 페이지 상단에 변경 이력으로 명시합니다.</p>
-          <p className="mt-2">문의: help@paljago.co.kr · 카카오톡 채널 @paljago</p>
+          <p className="mt-2">문의: help@simburum.kr · 카카오톡 채널 @paljago</p>
         </div>
       </div>
     </article>

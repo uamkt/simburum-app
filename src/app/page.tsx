@@ -1,8 +1,8 @@
 /**
- * 랜딩 페이지 v4 (2026-05-23) — 자운 원장(紫雲) 단일 IP 톤 정렬.
+ * 랜딩 페이지 v4 (2026-05-23) — 정해 원장(紫雲) 단일 IP 톤 정렬.
  *
  * 변경:
- *   - "언니가 짚어드립니다" → "자운 원장이 짚어드립니다"
+ *   - "언니가 짚어드립니다" → "정해 원장이 짚어드립니다"
  *   - "미시녀 언니의 옆자리, 그 한 줄 위로" → "결의 방향, 한 줄로 짚어드립니다"
  *   - 친근 반말체 → 학자적 절제 경어체
  *   - 4채널 통합(당근·웹·전화상담·A4 PDF) 차별점 신설
@@ -117,11 +117,11 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
         </div>
       </section>
 
-      {/* 미리보기 (블러) — 자운 원장 톤 */}
+      {/* 미리보기 (블러) — 정해 원장 톤 */}
       <section>
         <h2 className="serif text-lg font-bold text-wine mb-4 text-center">결과지 미리보기</h2>
         <div className="cert-paper rounded-2xl p-5 relative">
-          <div className="text-[10px] tracking-[0.3em] text-gold-deep text-center">★ 팔자고 · 八字考 · 명리상담 결과지 ★</div>
+          <div className="text-[10px] tracking-[0.3em] text-gold-deep text-center">★ 心부름연구소 · 心 3대 분석 · 정해 원장 ★</div>
           <h3 className="serif text-lg font-bold text-center mt-2 text-ink">끌리는 이성 패턴</h3>
           <p className="text-sm text-ink-soft leading-relaxed mt-3 blur-lock">
             선생님은 乙酉(을·유) 일주에 태어나셨습니다. 자평진전(子平眞詮)에서 말하길, 을목 일간은 한눈에 마음을
@@ -140,7 +140,7 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
         <div className="space-y-2">
           <PricingRow tier="Light" price="4,900" desc="1축 결과지 + A4 PDF 다운로드(자가인쇄)" />
           <PricingRow tier="Standard" price="12,900" desc="3축 결과지 + A4 PDF + 인쇄봉투 배송(별도) + 카톡 알림 90일" recommended />
-          <PricingRow tier="Premium" price="24,900" desc="5축 + 1년 캘린더 + 30분 전화상담 + 자운 원장 인장 키링(200개 한정)" />
+          <PricingRow tier="Premium" price="24,900" desc="5축 + 1년 캘린더 + 30분 전화상담 + 정해 원장 인장 키링(200개 한정)" />
         </div>
       </section>
 
@@ -150,9 +150,9 @@ export default function Landing({ searchParams }: { searchParams?: { v?: string 
         <div className="space-y-3 text-sm">
           {[
             ["환불은 가능한가요?", "결과지 발급 클릭 전까지는 7일 이내 100% 환불이 가능합니다. 발급 후에도 만족도 ★★ 이하 평가 시 50% 환불 안내를 받으실 수 있습니다."],
-            ["사주를 믿어도 되는지요?", "팔자고는 오락·자기성찰·정서지지를 위한 콘텐츠 서비스입니다. 결혼·이혼 같은 큰 결정의 근거가 아니라, 방향을 짚어주는 한 줄로 참고해 주시지요."],
-            ["자운 원장은 어떤 분이신지요?", "동국대학교 불교학과 학사 졸업, 조계종 출가 약 십여 년 후 환속하셨습니다. 현재 철학관 원장 겸 명리상담 전문이며, 자평진전·적천수·궁통보감을 중심으로 사주명리를 보십니다."],
-            ["당근에서 6,000원에 보는데 왜 더 비싼가요?", "당근 평균은 텍스트 3질문 회신 또는 짧은 통화입니다. 팔자고 Standard는 (1) AI + 자운 원장 톤의 3축 결과지(약 2,500자), (2) A4 PDF 인쇄 결과지 봉투 배송, (3) 90일 카톡 알림이 포함됩니다."]
+            ["사주를 믿어도 되는지요?", "心부름연구소는 오락·자기성찰·정서지지를 위한 콘텐츠 서비스입니다. 결혼·이혼 같은 큰 결정의 근거가 아니라, 방향을 짚어주는 한 줄로 참고해 주시지요."],
+            ["정해 원장은 어떤 분이신지요?", "동국대학교 불교학과 학사 졸업, 조계종 출가 약 십여 년 후 환속하셨습니다. 현재 철학관 원장 겸 명리상담 전문이며, 자평진전·적천수·궁통보감을 중심으로 사주명리를 보십니다."],
+            ["당근에서 6,000원에 보는데 왜 더 비싼가요?", "당근 평균은 텍스트 3질문 회신 또는 짧은 통화입니다. 心부름연구소 Standard는 (1) AI + 정해 원장 톤의 3축 결과지(약 2,500자), (2) A4 PDF 인쇄 결과지 봉투 배송, (3) 90일 카톡 알림이 포함됩니다."]
           ].map(([q, a]) => (
             <details key={q} className="rounded-xl bg-white/70 p-4 border border-hanji-deep">
               <summary className="serif font-bold cursor-pointer">{q}</summary>
